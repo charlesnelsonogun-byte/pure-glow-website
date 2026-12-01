@@ -1,0 +1,1006 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F3EC">
+  <title>Pure Glow | Skincare for Your Natural Glow</title>
+  <meta name="description" content="Discover gentle, effective skincare designed to help your natural glow shine.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #F7F3EC;
+      --sage: #8A9A7B;
+      --green: #3F4F3A;
+      --dark: #253021;
+      --white: #fffdf9;
+      --muted: #77796f;
+      --gold: #C6A66A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .announcement {
+      background: var(--green);
+      color: var(--cream);
+      text-align: center;
+      padding: 10px 15px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    header {
+      width: 100%;
+      padding: 24px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      border-bottom: 1px solid rgba(63,79,58,.12);
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -1px;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--sage);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 13px;
+      color: #50594a;
+    }
+
+    nav a {
+      transition: color .3s;
+    }
+
+    nav a:hover {
+      color: var(--sage);
+    }
+
+    .header-shop {
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 13px 23px;
+      font-size: 12px;
+      transition: transform .3s, background .3s;
+    }
+
+    .header-shop:hover,
+    .button:hover {
+      transform: translateY(-3px);
+      background: #53664c;
+    }
+
+    .hero {
+      min-height: 660px;
+      padding: 75px 7% 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 45px;
+      position: relative;
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1s ease both;
+    }
+
+    .eyebrow {
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(48px, 6.3vw, 86px);
+      line-height: 1.05;
+      letter-spacing: -3px;
+      color: var(--green);
+      margin-bottom: 24px;
+    }
+
+    h1 em {
+      color: var(--sage);
+      font-weight: 400;
+    }
+
+    .hero-copy > p {
+      max-width: 430px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--green);
+      color: white;
+      padding: 16px 28px;
+      border: none;
+      border-radius: 40px;
+      font-size: 13px;
+      transition: transform .3s, background .3s;
+    }
+
+    .button .arrow {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .hero-visual {
+      min-height: 480px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-circle {
+      width: min(100%, 460px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #e5e8dc;
+      position: absolute;
+      right: 0;
+      top: 10px;
+    }
+
+    .hero-image {
+      width: 75%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 220px 220px 30px 30px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 25px 70px rgba(45,60,38,.14);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 3;
+      background: rgba(255,253,249,.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 15px 40px rgba(45,60,38,.1);
+      border-radius: 18px;
+      padding: 15px 18px;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .floating-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .floating-card strong {
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .card-one {
+      left: -5px;
+      bottom: 65px;
+    }
+
+    .card-two {
+      right: -10px;
+      top: 35px;
+      animation-delay: -2s;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: var(--gold);
+      font-size: 30px;
+      z-index: 2;
+      animation: sparkle 3s ease-in-out infinite;
+    }
+
+    .sparkle-one {
+      top: 45px;
+      left: 30px;
+    }
+
+    .sparkle-two {
+      right: 25px;
+      bottom: 55px;
+      animation-delay: 1s;
+    }
+
+    .trust-strip {
+      background: #e9e9df;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 45px;
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .trust-strip span::before {
+      content: "✦";
+      color: var(--sage);
+      margin-right: 10px;
+    }
+
+    .section {
+      padding: 105px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 55px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(36px, 4.5vw, 58px);
+      color: var(--green);
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product {
+      position: relative;
+    }
+
+    .product-image-wrap {
+      background: #e9e8df;
+      border-radius: 160px 160px 20px 20px;
+      height: 360px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .product:hover img {
+      transform: scale(1.06);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: var(--white);
+      color: var(--green);
+      border-radius: 25px;
+      padding: 8px 13px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product h3 {
+      font-size: 24px;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .product p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .product-link {
+      display: inline-block;
+      margin-top: 15px;
+      font-size: 12px;
+      color: var(--green);
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 4px;
+    }
+
+    .about {
+      background: var(--green);
+      color: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 180px 180px 20px 20px;
+    }
+
+    .about-copy .eyebrow {
+      color: #c3d0b7;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.12;
+      margin-bottom: 25px;
+    }
+
+    .about-copy p {
+      color: #d5dccf;
+      line-height: 2;
+      font-size: 14px;
+      margin-bottom: 30px;
+      max-width: 480px;
+    }
+
+    .about-copy .button {
+      background: var(--cream);
+      color: var(--green);
+    }
+
+    .about-copy .button:hover {
+      background: white;
+    }
+
+    .ritual {
+      text-align: center;
+      background: #e9e9df;
+    }
+
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .ritual-item {
+      padding: 20px;
+    }
+
+    .ritual-icon {
+      width: 65px;
+      height: 65px;
+      border: 1px solid var(--sage);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      font-size: 25px;
+      color: var(--green);
+    }
+
+    .ritual-item h3 {
+      font-size: 23px;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .ritual-item p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .newsletter {
+      padding: 100px 7%;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-size: clamp(38px, 5vw, 60px);
+      color: var(--green);
+      margin-bottom: 18px;
+    }
+
+    .newsletter p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 470px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 10px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 12px 5px;
+      font: inherit;
+      color: var(--green);
+    }
+
+    .newsletter-form button {
+      border: none;
+      background: var(--green);
+      color: white;
+      border-radius: 30px;
+      padding: 12px 22px;
+      font-size: 12px;
+    }
+
+    footer {
+      background: #263323;
+      color: var(--cream);
+      padding: 55px 7% 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 35px;
+      padding-bottom: 40px;
+    }
+
+    footer .logo {
+      color: var(--cream);
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+
+    footer .logo span {
+      color: #b7c4a9;
+    }
+
+    .footer-note {
+      color: #c4cbbd;
+      max-width: 300px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #d8ded2;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #aeb8a5;
+      font-size: 11px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: .45; transform: scale(.85) rotate(0); }
+      50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 850px) {
+      header {
+        padding: 20px 5%;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 55px 6% 70px;
+        gap: 20px;
+      }
+
+      .hero-visual {
+        min-height: 380px;
+      }
+
+      .hero-image {
+        height: 340px;
+      }
+
+      .hero-circle {
+        width: 95%;
+      }
+
+      .card-one {
+        left: -15px;
+      }
+
+      .card-two {
+        right: -5px;
+      }
+
+      .product-image-wrap {
+        height: 280px;
+      }
+
+      .about {
+        gap: 35px;
+      }
+
+      .about-image {
+        height: 390px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px 5%;
+        gap: 12px;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .header-shop {
+        padding: 11px 17px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 6% 45px;
+        gap: 15px;
+      }
+
+      h1 {
+        font-size: 58px;
+        letter-spacing: -2px;
+      }
+
+      .hero-copy > p {
+        font-size: 14px;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+        margin-top: 5px;
+      }
+
+      .hero-circle {
+        width: 90%;
+        right: 5%;
+      }
+
+      .hero-image {
+        width: 72%;
+        height: 350px;
+      }
+
+      .card-one {
+        left: 0;
+        bottom: 40px;
+      }
+
+      .card-two {
+        right: 0;
+        top: 20px;
+      }
+
+      .trust-strip {
+        gap: 18px;
+        padding: 20px 5%;
+        font-size: 9px;
+      }
+
+      .section {
+        padding: 75px 6%;
+      }
+
+      .section-heading {
+        margin-bottom: 35px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .product-image-wrap {
+        height: 390px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-image {
+        height: 390px;
+      }
+
+      .ritual-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .ritual-item {
+        padding: 15px 5px;
+      }
+
+      .newsletter {
+        padding: 75px 6%;
+      }
+
+      .newsletter-form button {
+        padding: 12px 16px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        gap: 18px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    A LITTLE LOVE FOR YOUR SKIN — EVERY DAY
+  </div>
+
+  <header>
+    <a href="#" class="logo">pure<span>glow.</span></a>
+
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">Our story</a>
+      <a href="#ritual">Our values</a>
+    </nav>
+
+    <a class="header-shop" href="#shop">Shop collection ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Your skin, your beautiful story</div>
+        <h1>Skin that glows <em>from within.</em></h1>
+        <p>
+          Gentle, effective skincare for every day.
+          Thoughtfully created to nourish your skin and
+          make your daily ritual feel a little more special.
+        </p>
+        <a href="#shop" class="button">
+          Discover your glow <span class="arrow">↗</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-circle"></div>
+
+        <span class="sparkle sparkle-one">✧</span>
+        <span class="sparkle sparkle-two">✦</span>
+
+        <img
+          class="hero-image"
+          src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85"
+          alt="Skincare products arranged in a soft natural setting"
+        >
+
+        <div class="floating-card card-one">
+          <small>YOUR DAILY RITUAL</small>
+          <strong>Glow naturally ✧</strong>
+        </div>
+
+        <div class="floating-card card-two">
+          <small>MADE FOR YOUR SKIN</small>
+          <strong>Soft. Simple. Pure.</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <span>Gentle ingredients</span>
+      <span>Everyday essentials</span>
+      <span>Love your skin</span>
+    </div>
+
+    <section class="section" id="shop">
+      <div class="section-heading reveal">
+        <div class="eyebrow">The glow collection</div>
+        <h2>Your skin's new favourites.</h2>
+        <p>
+          Simple skincare essentials to help you feel fresh,
+          hydrated and beautifully yourself.
+        </p>
+      </div>
+
+      <div class="products">
+        <article class="product reveal">
+          <div class="product-image-wrap">
+            <span class="product-tag">Best for daily care</span>
+            <img
+              src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=85"
+              alt="Gentle facial cleanser"
+              loading="lazy"
+            >
+          </div>
+          <h3>Gentle Cleanser</h3>
+          <p>A fresh, comforting cleanse to start your skincare ritual.</p>
+          <a href="#contact" class="product-link">Discover product ↗</a>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-image-wrap">
+            <span class="product-tag">Glow favourite</span>
+            <img
+              src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=85"
+              alt="Skincare serum bottle"
+              loading="lazy"
+            >
+          </div>
+          <h3>Radiance Serum</h3>
+          <p>A lightweight step for a fresh-looking, luminous glow.</p>
+          <a href="#contact" class="product-link">Discover product ↗</a>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-image-wrap">
+            <span class="product-tag">Daily hydration</span>
+            <img
+              src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=85"
+              alt="Moisturizing skincare cream"
+              loading="lazy"
+            >
+          </div>
+          <h3>Soft Skin Cream</h3>
+          <p>Everyday moisture for skin that feels soft and cared for.</p>
+          <a href="#contact" class="product-link">Discover product ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="reveal">
+        <img
+          class="about-image"
+          src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85"
+          alt="Beautiful skincare products and natural textures"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="about-copy reveal">
+        <div class="eyebrow">A little more care</div>
+        <h2>Beauty begins with how you care for yourself.</h2>
+        <p>
+          At Pure Glow, we believe skincare should feel simple,
+          gentle and joyful. Your routine doesn't need to be
+          complicated to be meaningful.
+        </p>
+        <p>
+          Take a breath, make a little time for yourself,
+          and let your natural beauty shine.
+        </p>
+        <a href="#ritual" class="button">
+          Our philosophy <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section ritual" id="ritual">
+      <div class="section-heading reveal">
+        <div class="eyebrow">The Pure Glow way</div>
+        <h2>Good skin. Good feelings.</h2>
+        <p>
+          A thoughtful approach to everyday skincare,
+          made to fit beautifully into your life.
+        </p>
+      </div>
+
+      <div class="ritual-grid">
+        <div class="ritual-item reveal">
+          <div class="ritual-icon">❋</div>
+          <h3>Keep it gentle</h3>
+          <p>Comfort-first skincare that makes your daily routine feel easy.</p>
+        </div>
+
+        <div class="ritual-item reveal">
+          <div class="ritual-icon">☼</div>
+          <h3>Find your glow</h3>
+          <p>Celebrate healthy-looking skin and the beauty that's already yours.</p>
+        </div>
+
+        <div class="ritual-item reveal">
+          <div class="ritual-icon">♡</div>
+          <h3>Care for yourself</h3>
+          <p>Turn small everyday moments into a ritual you look forward to.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+      <div class="eyebrow">A note from Pure Glow</div>
+      <h2>A little glow in your inbox.</h2>
+      <p>
+        Join our skincare-loving community for beauty notes,
+        simple tips and little moments of inspiration.
+      </p>
+
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for joining Pure Glow! This demo form is not connected to a mailing list yet.');">
+        <input type="email" placeholder="Your email address" aria-label="Your email address" required>
+        <button type="submit">Join us ↗</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="#" class="logo">pure<span>glow.</span></a>
+        <p class="footer-note">
+          A little everyday care for the skin you're in.
+          Glow gently. Glow beautifully.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">Our story</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Pure Glow. All rights reserved.</span>
+      <span>Made with care for your everyday glow ✧</span>
+    </div>
+  </footer>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
