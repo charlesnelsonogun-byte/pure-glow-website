@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pure Glow | Skincare</title>
+<title>Bella's Store | Beauty & Fragrance</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink: #fce8ef;
-  --light: #fff7fa;
-  --rose: #e99ab5;
-  --dark: #38232c;
-  --muted: #876d78;
-  --white: #ffffff;
+  --pink: #f8e5ec;
+  --rose: #d889a7;
+  --deep: #442b38;
+  --cream: #fff9f5;
+  --gold: #c7a36a;
+  --muted: #927b86;
 }
 
 * {
@@ -24,26 +24,25 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
+  background: var(--cream);
+  color: var(--deep);
   font-family: "DM Sans", sans-serif;
-  background: var(--light);
-  color: var(--dark);
   overflow-x: hidden;
 }
 
 img {
   width: 100%;
-  display: block;
+  height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+  color: inherit;
 }
 
 button {
@@ -57,33 +56,32 @@ h1, h2, h3 {
   font-weight: 500;
 }
 
-section {
-  padding: 90px 7%;
-}
+section { padding: 85px 7%; }
 
 .eyebrow {
+  color: #bd7895;
   text-transform: uppercase;
   letter-spacing: 3px;
   font-size: 11px;
-  color: #b66d8b;
-  margin-bottom: 16px;
+  margin-bottom: 17px;
 }
 
-.section-title {
-  font-size: clamp(34px, 5vw, 58px);
-  line-height: 1.1;
-  margin-bottom: 18px;
+.title {
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.08;
+  margin-bottom: 20px;
 }
 
-.section-text {
+.text {
   color: var(--muted);
   line-height: 1.8;
-  max-width: 500px;
+  max-width: 480px;
+  font-size: 14px;
 }
 
-.pill {
+.button {
   display: inline-block;
-  background: var(--dark);
+  background: var(--deep);
   color: white;
   padding: 15px 27px;
   border-radius: 40px;
@@ -91,240 +89,246 @@ section {
   transition: .3s;
 }
 
-.pill:hover {
-  background: #b66d8b;
+.button:hover {
+  background: #b96f90;
   transform: translateY(-3px);
 }
 
+/* BUTTERFLIES */
+
+.butterfly {
+  position: absolute;
+  z-index: 3;
+  color: #d58baa;
+  font-size: 32px;
+  opacity: .75;
+  pointer-events: none;
+  animation: flutter 5s ease-in-out infinite;
+}
+
+.b1 { top: 12%; left: 5%; }
+.b2 { top: 25%; right: 5%; animation-delay: 1s; }
+.b3 { bottom: 15%; left: 48%; animation-delay: 2s; }
+.b4 { top: 8%; right: 35%; animation-delay: 1.5s; }
+
+@keyframes flutter {
+  0%,100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(-22px) rotate(12deg); }
+}
+
+/* HEADER */
+
 header {
-  height: 82px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 78px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(255,247,250,.94);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  background: #fff9f5ee;
   backdrop-filter: blur(15px);
 }
 
 .logo {
   font-family: "Playfair Display", serif;
   font-size: 27px;
-  letter-spacing: -1px;
 }
 
-.logo span {
-  color: #d47f9f;
-}
+.logo span { color: var(--rose); }
 
 nav {
   display: flex;
-  gap: 30px;
+  gap: 27px;
   font-size: 13px;
 }
 
-nav a:hover {
-  color: #c56f91;
-}
+nav a:hover { color: #c07896; }
 
-.nav-button {
-  background: var(--dark);
+.header-button {
+  background: var(--deep);
   color: white;
   padding: 12px 22px;
   border-radius: 30px;
   font-size: 12px;
 }
 
-.menu-toggle {
+.menu {
   display: none;
   background: none;
-  font-size: 26px;
+  font-size: 25px;
 }
 
 /* HERO */
 
 .hero {
   min-height: 650px;
-  padding: 70px 7%;
+  background:
+    radial-gradient(circle at 80% 30%, #f3cbdc, transparent 35%),
+    var(--pink);
+  padding: 65px 7%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: center;
   gap: 50px;
-  background:
-    radial-gradient(circle at 80% 30%, #f8d5e3 0, transparent 35%),
-    var(--pink);
+  align-items: center;
   position: relative;
   overflow: hidden;
 }
 
 .hero h1 {
-  font-size: clamp(48px, 7vw, 88px);
-  line-height: .99;
+  font-size: clamp(52px, 7vw, 90px);
+  line-height: .98;
   letter-spacing: -3px;
   margin-bottom: 25px;
 }
 
-.hero h1 span {
-  color: #cf789a;
-  font-style: italic;
+.hero h1 em {
+  color: #c77898;
+  font-weight: 400;
 }
 
-.hero-copy {
-  position: relative;
-  z-index: 2;
-}
+.hero-copy { position: relative; z-index: 4; }
 
-.hero-copy p {
-  color: var(--muted);
-  max-width: 420px;
-  line-height: 1.8;
-  margin-bottom: 30px;
-}
+.hero-copy .text { margin-bottom: 30px; }
 
-.hero-photo {
-  height: 520px;
+.hero-image {
+  height: 510px;
   border-radius: 48% 48% 20px 20px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 25px 70px #d9a1b755;
+  box-shadow: 0 25px 60px #bd829b44;
 }
 
-.hero-photo img {
-  height: 100%;
-}
+.hero-image img { height: 100%; }
 
-.floating-bottle {
+.hero-label {
   position: absolute;
-  width: 100px;
-  height: 150px;
-  right: 2%;
-  bottom: 8%;
-  background: linear-gradient(135deg, #fff9fc, #e9a5bd);
-  border: 2px solid white;
-  border-radius: 25px 25px 18px 18px;
-  box-shadow: 0 20px 40px #9e647a44;
-  transform: rotate(12deg);
-  animation: float 4s ease-in-out infinite;
+  bottom: 25px;
+  left: 25px;
+  background: #fff9f5e8;
+  padding: 16px 20px;
+  border-radius: 15px;
+  font-size: 12px;
 }
 
-.floating-bottle:before {
+/* BRAND STRIP */
+
+.brand-strip {
+  padding: 25px 7%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  color: #9d818d;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+}
+
+.brand-strip span:nth-child(2),
+.brand-strip span:nth-child(4) {
+  font-style: italic;
+}
+
+/* CATEGORY */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 38px;
+}
+
+.category-card {
+  height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.category-card img {
+  transition: .5s;
+}
+
+.category-card:hover img { transform: scale(1.08); }
+
+.category-card:after {
   content: "";
   position: absolute;
-  width: 35px;
-  height: 28px;
-  background: #d18aa5;
-  top: -25px;
-  left: 31px;
-  border-radius: 7px 7px 0 0;
+  inset: 0;
+  background: linear-gradient(transparent 40%, #2e1727b8);
 }
 
-.floating-bottle:after {
-  content: "PURE GLOW";
+.category-card h3 {
   position: absolute;
-  top: 65px;
-  left: 8px;
-  right: 8px;
-  text-align: center;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #75485a;
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0) rotate(12deg); }
-  50% { transform: translateY(-18px) rotate(8deg); }
-}
-
-/* MOVING TEXT */
-
-.marquee {
-  background: var(--dark);
+  z-index: 2;
+  bottom: 25px;
+  left: 22px;
   color: white;
-  overflow: hidden;
-  padding: 18px 0;
-  white-space: nowrap;
-}
-
-.marquee-track {
-  display: inline-block;
-  animation: move 25s linear infinite;
-  font-family: "Playfair Display", serif;
-  font-size: 23px;
-}
-
-.marquee-track span {
-  margin: 0 35px;
-  color: #f4b6ce;
-}
-
-@keyframes move {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  font-size: 27px;
 }
 
 /* PRODUCTS */
 
-.products-heading {
+.section-heading {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 25px;
-  margin-bottom: 40px;
+  margin-bottom: 38px;
 }
 
-.product-grid {
+.products {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  gap: 20px;
 }
 
-.product-card {
+.product {
   background: white;
   border-radius: 20px;
   overflow: hidden;
-  transition: .35s;
+  transition: .3s;
 }
 
-.product-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px #d5a3b522;
+.product:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px #c9a6b522;
 }
 
-.product-image {
-  height: 300px;
+.product-photo {
+  height: 280px;
   position: relative;
-  overflow: hidden;
-  background: #f5dce6;
+  background: #f4e1e9;
 }
 
-.product-image img {
-  height: 100%;
-  transition: .5s;
-}
+.product-photo img { transition: .4s; }
+.product:hover .product-photo img { transform: scale(1.05); }
 
-.product-card:hover .product-image img {
-  transform: scale(1.07);
-}
-
-.tag {
+.product-tag {
   position: absolute;
-  top: 15px;
-  left: 15px;
+  top: 14px;
+  left: 14px;
   background: white;
-  padding: 8px 13px;
   border-radius: 30px;
+  padding: 8px 12px;
   font-size: 10px;
 }
 
-.product-info {
-  padding: 20px;
+.product-info { padding: 20px; }
+
+.product-info small {
+  color: #bc7896;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 10px;
 }
 
 .product-info h3 {
   font-size: 22px;
-  margin-bottom: 8px;
+  margin: 9px 0;
 }
 
 .product-info p {
@@ -334,127 +338,75 @@ nav a:hover {
 }
 
 .product-bottom {
+  margin-top: 18px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-top: 20px;
+  align-items: center;
 }
 
 .product-bottom button {
+  background: var(--pink);
+  color: var(--deep);
+  border-radius: 50%;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  background: var(--pink);
   font-size: 20px;
 }
 
 /* FEATURE */
 
 .feature {
-  background: #f6dce6;
+  background: #f5dce6;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
   align-items: center;
+  gap: 60px;
 }
 
-.feature-image {
-  height: 500px;
+.feature-photo {
+  height: 470px;
   border-radius: 25px;
   overflow: hidden;
 }
 
-.feature-image img {
-  height: 100%;
+.feature-copy .text { margin: 20px 0 30px; }
+
+/* BEAUTY EDIT */
+
+.beauty-edit {
+  background: #fff1f5;
+  position: relative;
+  overflow: hidden;
 }
 
-.feature-copy p {
-  margin: 20px 0 30px;
-}
-
-/* ROUTINE */
-
-.routine {
-  text-align: center;
-}
-
-.routine .section-text {
-  margin: 0 auto 45px;
-}
-
-.routine-grid {
+.edit-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 25px;
-  text-align: left;
+  margin-top: 40px;
 }
 
-.routine-card {
-  background: white;
-  border-radius: 22px;
+.edit-card {
+  min-height: 380px;
+  border-radius: 25px;
   overflow: hidden;
+  position: relative;
 }
 
-.routine-card img {
-  height: 300px;
+.edit-card img { height: 100%; }
+
+.edit-card div {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  right: 25px;
+  background: #fff9f5e8;
+  padding: 22px;
+  border-radius: 18px;
 }
 
-.routine-card div {
-  padding: 25px;
-}
-
-.routine-card h3 {
-  font-size: 25px;
-  margin-bottom: 10px;
-}
-
-.routine-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-/* INGREDIENTS */
-
-.ingredients {
-  background: #f9e8ee;
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.ingredients-image {
-  height: 480px;
-  border-radius: 50% 50% 20px 20px;
-  overflow: hidden;
-}
-
-.ingredients-image img {
-  height: 100%;
-}
-
-.ingredient-list {
-  margin-top: 30px;
-}
-
-.ingredient-item {
-  padding: 18px 0;
-  border-bottom: 1px solid #e4bdcc;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.ingredient-item h3 {
-  font-size: 21px;
-}
-
-.ingredient-item p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 6px;
-}
+.edit-card h3 { font-size: 27px; margin-bottom: 8px; }
+.edit-card p { font-size: 12px; color: var(--muted); }
 
 /* GALLERY */
 
@@ -462,144 +414,47 @@ nav a:hover {
   text-align: center;
 }
 
-.gallery .section-text {
-  margin: 0 auto 40px;
+.gallery .text {
+  margin: 0 auto 35px;
 }
 
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 230px;
-  gap: 15px;
+  grid-auto-rows: 220px;
+  gap: 14px;
 }
 
 .gallery-grid img {
-  height: 100%;
   border-radius: 18px;
-  transition: .35s;
+  transition: .3s;
 }
 
-.gallery-grid img:hover {
-  transform: scale(1.03);
-}
+.gallery-grid img:hover { transform: scale(1.03); }
 
 .gallery-grid img:nth-child(2),
 .gallery-grid img:nth-child(5) {
   grid-row: span 2;
 }
 
-/* REVIEWS */
+/* CTA */
 
-.reviews {
-  background: var(--pink);
+.cta {
   text-align: center;
-}
-
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 40px;
-}
-
-.review-card {
-  background: white;
-  padding: 30px;
-  border-radius: 22px;
-  text-align: left;
-}
-
-.review-person {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.review-person img {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-}
-
-.review-person h3 {
-  font-size: 18px;
-}
-
-.review-person small {
-  color: var(--muted);
-}
-
-.review-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.stars {
-  color: #d58aa6;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-}
-
-/* JOURNAL */
-
-.journal-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 40px;
-  gap: 20px;
-}
-
-.journal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-}
-
-.journal-card img {
-  height: 260px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-}
-
-.journal-card small {
-  color: #b66d8b;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 10px;
-}
-
-.journal-card h3 {
-  font-size: 25px;
-  margin: 12px 0;
-}
-
-.journal-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-/* FINAL CTA */
-
-.final-cta {
   background:
-    linear-gradient(#f7dce7aa, #f7dce7aa),
+    linear-gradient(#f4dce6bb, #f4dce6bb),
     url("https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1600&q=85");
   background-size: cover;
   background-position: center;
-  text-align: center;
-  padding: 120px 7%;
+  padding: 110px 7%;
 }
 
-.final-cta h2 {
+.cta h2 {
   font-size: clamp(40px, 6vw, 75px);
   margin-bottom: 20px;
 }
 
-.final-cta p {
+.cta p {
   color: #684c59;
   margin-bottom: 30px;
 }
@@ -607,24 +462,24 @@ nav a:hover {
 /* FOOTER */
 
 footer {
-  background: var(--dark);
+  background: var(--deep);
   color: white;
-  padding: 60px 7% 25px;
+  padding: 55px 7% 25px;
 }
 
-.footer-top {
+.footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 40px;
-  padding-bottom: 40px;
+  padding-bottom: 35px;
 }
 
-.footer-about p {
+.footer-grid p {
   color: #cbb5bf;
+  max-width: 300px;
   font-size: 13px;
   line-height: 1.8;
-  max-width: 300px;
-  margin-top: 18px;
+  margin-top: 15px;
 }
 
 footer h3 {
@@ -639,10 +494,6 @@ footer a {
   margin-bottom: 13px;
 }
 
-footer a:hover {
-  color: #f4b6ce;
-}
-
 .footer-bottom {
   border-top: 1px solid #604650;
   padding-top: 22px;
@@ -650,15 +501,14 @@ footer a:hover {
   font-size: 11px;
   display: flex;
   justify-content: space-between;
-  gap: 20px;
 }
 
-/* SCROLL REVEAL */
+/* REVEAL */
 
 .reveal {
   opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
+  transform: translateY(30px);
+  transition: .8s ease;
 }
 
 .reveal.show {
@@ -668,149 +518,45 @@ footer a:hover {
 
 /* MOBILE */
 
-@media (max-width: 900px) {
-  section {
-    padding: 70px 6%;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 60px;
-  }
-
-  .hero-photo {
-    height: 420px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .feature,
-  .ingredients {
-    grid-template-columns: 1fr;
-  }
-
-  .routine-grid,
-  .review-grid,
-  .journal-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-  }
+@media(max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-image { height: 420px; }
+  .category-grid, .products { grid-template-columns: repeat(2, 1fr); }
+  .feature { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 600px) {
-  header {
-    height: 70px;
-  }
-
+@media(max-width: 600px) {
+  header { height: 70px; }
   nav {
     display: none;
     position: absolute;
     top: 70px;
     left: 0;
     width: 100%;
-    background: var(--light);
+    background: var(--cream);
     padding: 25px 7%;
     flex-direction: column;
-    gap: 20px;
-    box-shadow: 0 15px 20px #0000000b;
   }
-
-  nav.open {
-    display: flex;
-  }
-
-  .nav-button {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .hero h1 {
-    letter-spacing: -2px;
-  }
-
-  .hero-photo {
-    height: 350px;
-  }
-
-  .floating-bottle {
-    transform: scale(.8) rotate(12deg);
-    right: -5px;
-  }
-
-  .products-heading,
-  .journal-heading {
-    align-items: start;
-    flex-direction: column;
-  }
-
-  .product-grid {
-    gap: 13px;
-  }
-
-  .product-image {
-    height: 210px;
-  }
-
-  .product-info {
-    padding: 15px;
-  }
-
-  .product-info h3 {
-    font-size: 19px;
-  }
-
-  .feature-image,
-  .ingredients-image {
-    height: 350px;
-  }
-
-  .routine-grid,
-  .review-grid,
-  .journal-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .routine-card img {
-    height: 280px;
-  }
-
-  .gallery-grid {
-    grid-auto-rows: 160px;
-    gap: 10px;
-  }
-
-  .gallery-grid img:nth-child(2),
-  .gallery-grid img:nth-child(5) {
-    grid-row: span 2;
-  }
-
-  .review-card {
-    padding: 24px;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .footer-about {
-    grid-column: span 2;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-  }
+  nav.open { display: flex; }
+  .header-button { display: none; }
+  .menu { display: block; }
+  section { padding: 65px 6%; }
+  .hero h1 { letter-spacing: -2px; }
+  .hero-image { height: 350px; }
+  .category-card { height: 220px; }
+  .category-card h3 { font-size: 22px; left: 15px; }
+  .product-photo { height: 210px; }
+  .product-info { padding: 14px; }
+  .product-info h3 { font-size: 18px; }
+  .section-heading { align-items: start; flex-direction: column; }
+  .feature-photo { height: 350px; }
+  .edit-grid { grid-template-columns: 1fr; }
+  .edit-card { min-height: 330px; }
+  .gallery-grid { grid-auto-rows: 160px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid > div:first-child { grid-column: span 2; }
+  .footer-bottom { flex-direction: column; gap: 12px; }
 }
 </style>
 </head>
@@ -818,107 +564,145 @@ footer a:hover {
 <body>
 
 <header>
-  <a href="#" class="logo">pure<span>glow.</span></a>
+  <a href="#" class="logo">Bella's <span>Store.</span></a>
 
-  <nav id="navigation">
-    <a href="#shop">Shop</a>
-    <a href="#routine">Routine</a>
-    <a href="#ingredients">Ingredients</a>
-    <a href="#journal">Journal</a>
+  <nav id="nav">
+    <a href="#categories">Categories</a>
+    <a href="#perfumes">Perfumes</a>
+    <a href="#skincare">Skincare</a>
+    <a href="#about">About Bella</a>
   </nav>
 
-  <a href="#shop" class="nav-button">Shop skincare ↗</a>
-  <button class="menu-toggle" id="menuToggle">☰</button>
+  <a href="#perfumes" class="header-button">Shop beauty ↗</a>
+  <button class="menu" id="menu">☰</button>
 </header>
 
 <!-- HERO -->
 <section class="hero">
+  <span class="butterfly b1">🦋</span>
+  <span class="butterfly b2">🦋</span>
+  <span class="butterfly b3">🦋</span>
+
   <div class="hero-copy reveal">
-    <div class="eyebrow">Your everyday skin ritual</div>
-    <h1>Skin that<br>glows <span>within.</span></h1>
-    <p>Gentle, effective skincare made to celebrate your natural beauty. A little care, a little glow, every single day.</p>
-    <a href="#shop" class="pill">Discover your glow ↗</a>
+    <div class="eyebrow">Your beauty, your signature</div>
+    <h1>Find your<br>beautiful <em>glow.</em></h1>
+    <p class="text">Discover your favorite fragrances, skincare essentials and beauty treasures—all in one lovely place.</p>
+    <a href="#categories" class="button">Explore the store ↗</a>
   </div>
 
-  <div class="hero-photo reveal">
-    <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=1000&q=85" alt="Beauty skincare portrait">
-    <div class="floating-bottle"></div>
+  <div class="hero-image reveal">
+    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1000&q=85" alt="Elegant perfume bottles">
+    <div class="hero-label">A little luxury, every day ♡</div>
   </div>
 </section>
 
-<div class="marquee">
-  <div class="marquee-track">
-    ✦ YOUR SKIN, YOUR GLOW <span>✦</span> SOFT SKIN DAYS <span>✦</span> GLOW FROM WITHIN <span>✦</span> YOUR SKIN, YOUR GLOW <span>✦</span> SOFT SKIN DAYS <span>✦</span> GLOW FROM WITHIN <span>✦</span>
-  </div>
+<div class="brand-strip">
+  <span>DIOR</span>
+  <span>CHANEL</span>
+  <span>YSL</span>
+  <span>GUCCI</span>
+  <span>VERSACE</span>
 </div>
 
-<!-- PRODUCTS -->
-<section id="shop">
-  <div class="products-heading reveal">
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="eyebrow reveal">Shop by category</div>
+  <h2 class="title reveal">A beauty world<br>made for you.</h2>
+
+  <div class="category-grid">
+    <a href="#perfumes" class="category-card reveal">
+      <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85" alt="Perfume collection">
+      <h3>Perfumes</h3>
+    </a>
+
+    <a href="#skincare" class="category-card reveal">
+      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Skincare products">
+      <h3>Skincare</h3>
+    </a>
+
+    <a href="#bodycare" class="category-card reveal">
+      <img src="https://images.unsplash.com/photo-1601612628452-9e99ced43524?auto=format&fit=crop&w=700&q=85" alt="Body care products">
+      <h3>Body care</h3>
+    </a>
+
+    <a href="#perfumes" class="category-card reveal">
+      <img src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=700&q=85" alt="Luxury beauty products">
+      <h3>Beauty finds</h3>
+    </a>
+  </div>
+</section>
+
+<!-- PERFUMES -->
+<section id="perfumes">
+  <div class="section-heading reveal">
     <div>
-      <div class="eyebrow">The glow essentials</div>
-      <h2 class="section-title">Your new skin<br>besties.</h2>
+      <div class="eyebrow">The fragrance edit</div>
+      <h2 class="title">Smell unforgettable.</h2>
     </div>
-    <a href="#routine" class="pill">Find your routine ↗</a>
+    <a href="#contact" class="button">Ask about a fragrance ↗</a>
   </div>
 
-  <div class="product-grid">
-    <article class="product-card reveal">
-      <div class="product-image">
-        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Pure Glow facial cleanser">
-        <span class="tag">BESTSELLER</span>
+  <div class="products">
+    <article class="product reveal">
+      <div class="product-photo">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85" alt="Luxury fragrance bottle">
+        <span class="product-tag">FRAGRANCE</span>
       </div>
       <div class="product-info">
-        <h3>Cloud Cleanser</h3>
-        <p>A gentle daily cleanse for fresh, soft skin.</p>
+        <small>Dior</small>
+        <h3>Miss Dior</h3>
+        <p>Elegant floral fragrance inspiration.</p>
         <div class="product-bottom">
-          <strong>Cleanse gently</strong>
-          <button aria-label="Add Cloud Cleanser" onclick="addToBag('Cloud Cleanser')">＋</button>
+          <strong>Enquire for price</strong>
+          <button onclick="askProduct('Dior Miss Dior')">＋</button>
         </div>
       </div>
     </article>
 
-    <article class="product-card reveal">
-      <div class="product-image">
-        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85" alt="Pure Glow face serum">
-        <span class="tag">GLOW PICK</span>
+    <article class="product reveal">
+      <div class="product-photo">
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85" alt="Perfume bottle">
+        <span class="product-tag">FRAGRANCE</span>
       </div>
       <div class="product-info">
-        <h3>Glow Serum</h3>
-        <p>A lightweight serum for a radiant-looking glow.</p>
+        <small>Chanel</small>
+        <h3>Chanel No. 5</h3>
+        <p>A timeless perfume classic.</p>
         <div class="product-bottom">
-          <strong>Glow daily</strong>
-          <button aria-label="Add Glow Serum" onclick="addToBag('Glow Serum')">＋</button>
+          <strong>Enquire for price</strong>
+          <button onclick="askProduct('Chanel No. 5')">＋</button>
         </div>
       </div>
     </article>
 
-    <article class="product-card reveal">
-      <div class="product-image">
-        <img src="https://images.unsplash.com/photo-1601612628452-9e99ced43524?auto=format&fit=crop&w=700&q=85" alt="Pure Glow moisturizer">
-        <span class="tag">SKIN FAVORITE</span>
+    <article class="product reveal">
+      <div class="product-photo">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85" alt="Designer perfume">
+        <span class="product-tag">FRAGRANCE</span>
       </div>
       <div class="product-info">
-        <h3>Soft Cloud Cream</h3>
-        <p>Comforting moisture for a soft, smooth finish.</p>
+        <small>Yves Saint Laurent</small>
+        <h3>Libre</h3>
+        <p>A bold, modern fragrance favorite.</p>
         <div class="product-bottom">
-          <strong>Stay hydrated</strong>
-          <button aria-label="Add Soft Cloud Cream" onclick="addToBag('Soft Cloud Cream')">＋</button>
+          <strong>Enquire for price</strong>
+          <button onclick="askProduct('YSL Libre')">＋</button>
         </div>
       </div>
     </article>
 
-    <article class="product-card reveal">
-      <div class="product-image">
-        <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85" alt="Pure Glow skincare collection">
-        <span class="tag">GLOW SET</span>
+    <article class="product reveal">
+      <div class="product-photo">
+        <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=700&q=85" alt="Beautiful perfume bottle">
+        <span class="product-tag">FRAGRANCE</span>
       </div>
       <div class="product-info">
-        <h3>The Glow Set</h3>
-        <p>Your simple three-step everyday skincare ritual.</p>
+        <small>Versace</small>
+        <h3>Bright Crystal</h3>
+        <p>Fresh, feminine fragrance inspiration.</p>
         <div class="product-bottom">
-          <strong>Glow together</strong>
-          <button aria-label="Add The Glow Set" onclick="addToBag('The Glow Set')">＋</button>
+          <strong>Enquire for price</strong>
+          <button onclick="askProduct('Versace Bright Crystal')">＋</button>
         </div>
       </div>
     </article>
@@ -926,242 +710,187 @@ footer a:hover {
 </section>
 
 <!-- FEATURE -->
-<section class="feature">
-  <div class="feature-image reveal">
-    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85" alt="Skincare products on a beautiful surface">
+<section class="feature" id="about">
+  <div class="feature-photo reveal">
+    <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1000&q=85" alt="Beauty and skincare collection">
   </div>
 
   <div class="feature-copy reveal">
-    <div class="eyebrow">A little self-love</div>
-    <h2 class="section-title">Your skin deserves<br>the soft life.</h2>
-    <p class="section-text">Skincare shouldn't feel complicated. We believe in thoughtful routines, gentle care and giving your skin the love it deserves.</p>
+    <div class="eyebrow">Welcome to Bella's Store</div>
+    <h2 class="title">Beauty treasures<br>you'll love.</h2>
+    <p class="text">From signature scents to everyday skincare, Bella's Store brings together beauty favorites from brands you know and love.</p>
     <br><br>
-    <a href="#routine" class="pill">Meet your routine ↗</a>
+    <a href="#skincare" class="button">Discover skincare ↗</a>
   </div>
 </section>
 
-<!-- ROUTINE -->
-<section class="routine" id="routine">
-  <div class="eyebrow reveal">Three steps to your glow</div>
-  <h2 class="section-title reveal">Simple is beautiful.</h2>
-  <p class="section-text reveal">A little routine, a lot of love. Make these three steps part of your everyday ritual.</p>
-
-  <div class="routine-grid">
-    <article class="routine-card reveal">
-      <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=85" alt="Facial cleanser and skincare">
-      <div>
-        <div class="eyebrow">01 — Cleanse</div>
-        <h3>Wash away the day.</h3>
-        <p>Start with a gentle cleanser to refresh your skin and prepare it for the next steps.</p>
-      </div>
-    </article>
-
-    <article class="routine-card reveal">
-      <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=85" alt="Serum bottle for skincare routine">
-      <div>
-        <div class="eyebrow">02 — Treat</div>
-        <h3>A drop of goodness.</h3>
-        <p>Apply your favorite serum and give your skin a moment of care.</p>
-      </div>
-    </article>
-
-    <article class="routine-card reveal">
-      <img src="https://images.unsplash.com/photo-1601612628452-9e99ced43524?auto=format&fit=crop&w=800&q=85" alt="Moisturizing skincare cream">
-      <div>
-        <div class="eyebrow">03 — Moisturize</div>
-        <h3>Seal in the softness.</h3>
-        <p>Finish with moisturizer to help keep your skin feeling comfortable and hydrated.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- INGREDIENTS -->
-<section class="ingredients" id="ingredients">
-  <div class="ingredients-image reveal">
-    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1000&q=85" alt="Natural skincare ingredients and botanical beauty">
-  </div>
-
-  <div class="reveal">
-    <div class="eyebrow">Nature meets skincare</div>
-    <h2 class="section-title">Good things<br>for your skin.</h2>
-    <p class="section-text">We love ingredients that help make your skincare ritual feel gentle, nourishing and enjoyable.</p>
-
-    <div class="ingredient-list">
-      <div class="ingredient-item">
-        <div>
-          <h3>Rose water</h3>
-          <p>A refreshing touch for your routine.</p>
-        </div>
-        <span>✿</span>
-      </div>
-
-      <div class="ingredient-item">
-        <div>
-          <h3>Hyaluronic acid</h3>
-          <p>A skincare favorite for hydration.</p>
-        </div>
-        <span>✧</span>
-      </div>
-
-      <div class="ingredient-item">
-        <div>
-          <h3>Aloe vera</h3>
-          <p>A soothing botanical skincare staple.</p>
-        </div>
-        <span>❋</span>
-      </div>
+<!-- SKINCARE -->
+<section id="skincare">
+  <div class="section-heading reveal">
+    <div>
+      <div class="eyebrow">The skincare shelf</div>
+      <h2 class="title">Your skin's happy place.</h2>
     </div>
+    <a href="#contact" class="button">Ask about skincare ↗</a>
+  </div>
+
+  <div class="products">
+    <article class="product reveal">
+      <div class="product-photo">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Skincare serum">
+        <span class="product-tag">SKINCARE</span>
+      </div>
+      <div class="product-info">
+        <small>The Ordinary</small>
+        <h3>Serum essentials</h3>
+        <p>Explore popular everyday skincare serums.</p>
+        <div class="product-bottom">
+          <strong>Enquire for price</strong>
+          <button onclick="askProduct('The Ordinary serum')">＋</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product reveal">
+      <div class="product-photo">
+        <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85" alt="Face cream">
+        <span class="product-tag">SKINCARE</span>
+      </div>
+      <div class="product-info">
+        <small>CeraVe</small>
+        <h3>Moisturizers</h3>
+        <p>Daily moisture for a comfortable skin feel.</p>
+        <div class="product-bottom">
+          <strong>Enquire for price</strong>
+          <button onclick="askProduct('CeraVe moisturizer')">＋</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product reveal">
+      <div class="product-photo">
+        <img src="https://images.unsplash.com/photo-1601612628452-9e99ced43524?auto=format&fit=crop&w=700&q=85" alt="Skincare cream">
+        <span class="product-tag">SKINCARE</span>
+      </div>
+      <div class="product-info">
+        <small>COSRX</small>
+        <h3>Skin favorites</h3>
+        <p>Discover popular Korean skincare essentials.</p>
+        <div class="product-bottom">
+          <strong>Enquire for price</strong>
+          <button onclick="askProduct('COSRX skincare')">＋</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product reveal">
+      <div class="product-photo">
+        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85" alt="Beauty skincare bottle">
+        <span class="product-tag">SKINCARE</span>
+      </div>
+      <div class="product-info">
+        <small>La Roche-Posay</small>
+        <h3>Daily skincare</h3>
+        <p>Find skincare staples for your routine.</p>
+        <div class="product-bottom">
+          <strong>Enquire for price</strong>
+          <button onclick="askProduct('La Roche-Posay skincare')">＋</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BODY CARE -->
+<section id="bodycare" class="beauty-edit">
+  <span class="butterfly b1">🦋</span>
+  <span class="butterfly b2">🦋</span>
+
+  <div class="eyebrow reveal">The beauty edit</div>
+  <h2 class="title reveal">Little luxuries<br>for every day.</h2>
+
+  <div class="edit-grid">
+    <article class="edit-card reveal">
+      <img src="https://images.unsplash.com/photo-1601612628452-9e99ced43524?auto=format&fit=crop&w=900&q=85" alt="Body care beauty products">
+      <div>
+        <h3>Body care rituals</h3>
+        <p>Body lotions, creams and everyday pampering.</p>
+      </div>
+    </article>
+
+    <article class="edit-card reveal">
+      <img src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=900&q=85" alt="Perfume and beauty products">
+      <div>
+        <h3>Your signature scent</h3>
+        <p>Find a fragrance that feels like you.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- GALLERY -->
 <section class="gallery">
-  <div class="eyebrow reveal">The Pure Glow mood</div>
-  <h2 class="section-title reveal">A moment for your skin.</h2>
-  <p class="section-text reveal">Soft textures, pretty products and little reminders to take care of yourself.</p>
+  <div class="eyebrow reveal">The Bella's Store mood</div>
+  <h2 class="title reveal">A little beauty everywhere.</h2>
+  <p class="text reveal">Fragrance, skincare and pretty things that make everyday life feel special.</p>
 
   <div class="gallery-grid">
-    <img class="reveal" src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=85" alt="Skincare product still life">
+    <img class="reveal" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85" alt="Perfume bottle">
     <img class="reveal" src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=700&q=85" alt="Beauty portrait">
-    <img class="reveal" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Skincare bottle">
-    <img class="reveal" src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85" alt="Serum skincare product">
-    <img class="reveal" src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85" alt="Beauty products">
-    <img class="reveal" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=85" alt="Skincare routine">
-  </div>
-</section>
-
-<!-- REVIEWS -->
-<section class="reviews">
-  <div class="eyebrow reveal">Love notes</div>
-  <h2 class="section-title reveal">A little glow<br>goes a long way.</h2>
-
-  <div class="review-grid">
-    <article class="review-card reveal">
-      <div class="review-person">
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=85" alt="Portrait of a woman">
-        <div>
-          <h3>Amara</h3>
-          <small>Skincare lover</small>
-        </div>
-      </div>
-      <div class="stars">★★★★★</div>
-      <p>“My skincare routine feels like a little moment of peace. The whole experience is so pretty and simple.”</p>
-    </article>
-
-    <article class="review-card reveal">
-      <div class="review-person">
-        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&q=85" alt="Portrait of a woman">
-        <div>
-          <h3>Zara</h3>
-          <small>Beauty enthusiast</small>
-        </div>
-      </div>
-      <div class="stars">★★★★★</div>
-      <p>“I love how easy the routine is to follow. Everything feels calm, soft and beautifully put together.”</p>
-    </article>
-
-    <article class="review-card reveal">
-      <div class="review-person">
-        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=150&q=85" alt="Portrait of a woman">
-        <div>
-          <h3>Chioma</h3>
-          <small>Glow girl</small>
-        </div>
-      </div>
-      <div class="stars">★★★★★</div>
-      <p>“A lovely reminder to slow down and take care of myself. The products and branding are beautiful.”</p>
-    </article>
-  </div>
-</section>
-
-<!-- JOURNAL -->
-<section id="journal">
-  <div class="journal-heading reveal">
-    <div>
-      <div class="eyebrow">The glow journal</div>
-      <h2 class="section-title">Notes for your<br>self-care era.</h2>
-    </div>
-    <a href="#newsletter" class="pill">Stay inspired ↗</a>
-  </div>
-
-  <div class="journal-grid">
-    <article class="journal-card reveal">
-      <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=85" alt="Skincare products for a daily routine">
-      <small>Skincare basics</small>
-      <h3>Your gentle everyday routine</h3>
-      <p>Discover a simple way to make skincare feel easy and enjoyable.</p>
-    </article>
-
-    <article class="journal-card reveal">
-      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85" alt="Serum and moisturizer">
-      <small>Glow tips</small>
-      <h3>Small habits, softer skin</h3>
-      <p>Little everyday habits that help you care for your skin.</p>
-    </article>
-
-    <article class="journal-card reveal">
-      <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=85" alt="Beauty and self care portrait">
-      <small>Self-care</small>
-      <h3>Make time for yourself</h3>
-      <p>Your daily ritual can be a beautiful reminder to slow down.</p>
-    </article>
+    <img class="reveal" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Skincare product">
+    <img class="reveal" src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85" alt="Perfume collection">
+    <img class="reveal" src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85" alt="Beauty skincare">
+    <img class="reveal" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85" alt="Fragrance bottle">
   </div>
 </section>
 
 <!-- CTA -->
-<section class="final-cta reveal" id="newsletter">
-  <div class="eyebrow">Your glow era starts here</div>
-  <h2>Glow at your<br>own pace.</h2>
-  <p>Make space for yourself. Your skin will thank you.</p>
-  <a href="#shop" class="pill">Explore Pure Glow ↗</a>
+<section class="cta reveal" id="contact">
+  <div class="eyebrow">Your next beauty favorite</div>
+  <h2>Find your little<br>luxury.</h2>
+  <p>Tell Bella what you're looking for and discover your next favorite.</p>
+  <a href="#" class="button" onclick="contactBella(event)">Chat with Bella ↗</a>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="footer-top">
-    <div class="footer-about">
-      <a href="#" class="logo">pure<span>glow.</span></a>
-      <p>Gentle skincare and little moments of self-love. Made for your everyday glow.</p>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="logo">Bella's <span>Store.</span></a>
+      <p>Your beauty destination for fragrances, skincare and lovely everyday essentials.</p>
     </div>
 
     <div>
-      <h3>Explore</h3>
-      <a href="#shop">Shop skincare</a>
-      <a href="#routine">Your routine</a>
-      <a href="#ingredients">Ingredients</a>
-      <a href="#journal">Glow journal</a>
+      <h3>Shop</h3>
+      <a href="#perfumes">Perfumes</a>
+      <a href="#skincare">Skincare</a>
+      <a href="#bodycare">Body care</a>
     </div>
 
     <div>
-      <h3>Follow along</h3>
-      <a href="#newsletter">Instagram ↗</a>
-      <a href="#newsletter">TikTok ↗</a>
-      <a href="#newsletter">Pinterest ↗</a>
+      <h3>Connect</h3>
+      <a href="#contact">Contact Bella</a>
+      <a href="#contact">Order enquiries</a>
+      <a href="#contact">Instagram ↗</a>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <span>© 2026 Pure Glow. All rights reserved.</span>
-    <span>Made with a little love and a lot of glow ♡</span>
+    <span>© 2026 Bella's Store. All rights reserved.</span>
+    <span>Beauty is in the little things 🦋</span>
   </div>
 </footer>
 
 <script>
-const menuToggle = document.getElementById("menuToggle");
-const navigation = document.getElementById("navigation");
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
 
-menuToggle.addEventListener("click", () => {
-  navigation.classList.toggle("open");
+menu.addEventListener("click", () => {
+  nav.classList.toggle("open");
 });
 
-navigation.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-  });
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => nav.classList.remove("open"));
 });
-
-const revealItems = document.querySelectorAll(".reveal");
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -1170,14 +899,17 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, {
-  threshold: 0.12
-});
+}, { threshold: 0.12 });
 
-revealItems.forEach(item => observer.observe(item));
+document.querySelectorAll(".reveal").forEach(item => observer.observe(item));
 
-function addToBag(product) {
-  alert(product + " added to your demo bag! 🛍️");
+function askProduct(product) {
+  alert("Bella's Store 🦋\\nPlease contact Bella to enquire about: " + product);
+}
+
+function contactBella(event) {
+  event.preventDefault();
+  alert("Add Bella's WhatsApp number here when you're ready to receive orders!");
 }
 </script>
 
