@@ -5,249 +5,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bella's Store | Beauty & Fragrance</title>
-<meta name="description" content="Discover beautiful fragrances, skincare and body care at Bella's Store.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="Shop beautiful fragrances, skincare, makeup and beauty essentials at Bella's Store.">
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --pink:#f8e8ed;
-  --pink-dark:#e9b8c8;
-  --rose:#b76e86;
-  --cream:#fffaf7;
-  --brown:#4a343b;
-  --muted:#88777d;
-  --gold:#c8a56a;
-  --white:#fff;
-  --shadow:0 15px 45px rgba(92,45,65,.10);
+--pink:#f8e8ed;--rose:#b76e86;--cream:#fffaf7;
+--brown:#4a343b;--muted:#88777d;--gold:#c8a56a;
+--white:#fff;--shadow:0 15px 45px rgba(92,45,65,.10)
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--cream);
-  color:var(--brown);
-  overflow-x:hidden;
-}
-button,input,select{font:inherit}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--brown);overflow-x:hidden}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0}
 a{text-decoration:none;color:inherit}
 img{width:100%;display:block;object-fit:cover}
 .container{width:min(1180px,92%);margin:auto}
-.announcement{
-  background:var(--brown);color:white;text-align:center;
-  padding:10px;font-size:12px;letter-spacing:1.5px
-}
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(255,250,247,.94);backdrop-filter:blur(14px);
-  border-bottom:1px solid #f1e4e8
-}
-.nav{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:25px;padding:18px 0
-}
-.logo{
-  font-family:'Playfair Display',serif;font-size:27px;
-  font-weight:700;white-space:nowrap
-}
+.announcement{background:var(--brown);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:1.5px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,247,.95);backdrop-filter:blur(14px);border-bottom:1px solid #f1e4e8}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0}
+.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;white-space:nowrap}
 .logo span{color:var(--rose)}
-.nav-links{display:flex;gap:28px;font-size:13px}
+.nav-links{display:flex;gap:25px;font-size:13px}
 .nav-links a:hover{color:var(--rose)}
-.nav-actions{display:flex;gap:10px;align-items:center}
-.icon-btn{
-  width:42px;height:42px;border-radius:50%;
-  background:#f8edf1;color:var(--brown);font-size:18px;
-  position:relative
-}
-.count{
-  position:absolute;right:-3px;top:-4px;
-  background:var(--rose);color:white;border-radius:50%;
-  min-width:18px;height:18px;font-size:10px;
-  display:grid;place-items:center
-}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.icon-btn{width:41px;height:41px;border-radius:50%;background:#f8edf1;color:var(--brown);font-size:18px;position:relative}
+.count{position:absolute;right:-3px;top:-4px;background:var(--rose);color:white;border-radius:50%;min-width:18px;height:18px;font-size:10px;display:grid;place-items:center}
 .menu-btn{display:none}
-.hero{
-  min-height:570px;display:grid;grid-template-columns:1fr 1fr;
-  background:linear-gradient(120deg,#f8e8ed,#fff7f3);
-  overflow:hidden;position:relative
-}
-.hero-copy{
-  padding:90px max(5vw,30px);display:flex;
-  flex-direction:column;justify-content:center;align-items:flex-start
-}
-.eyebrow{
-  text-transform:uppercase;letter-spacing:3px;
-  color:var(--rose);font-size:11px;font-weight:700;
-  margin-bottom:20px
-}
+.hero{min-height:550px;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(120deg,#f8e8ed,#fff7f3);overflow:hidden;position:relative}
+.hero-copy{padding:75px max(5vw,30px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--rose);font-size:11px;font-weight:700;margin-bottom:18px}
 h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
 .hero h1{font-size:clamp(42px,5.4vw,72px);line-height:1.08;margin-bottom:22px}
 .hero h1 em{color:var(--rose);font-style:normal}
 .hero p{color:var(--muted);line-height:1.8;max-width:420px;font-size:14px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:10px;padding:15px 25px;border-radius:3px;
-  background:var(--brown);color:white;font-size:12px;
-  letter-spacing:1px;text-transform:uppercase;
-  transition:.25s
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:3px;background:var(--brown);color:white;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:.25s}
 .btn:hover{background:var(--rose);transform:translateY(-2px)}
-.btn-light{background:white;color:var(--brown);border:1px solid #ead9df}
-.hero .btn{margin-top:30px}
+.hero .btn{margin-top:28px}
 .hero-image{min-height:450px;position:relative}
 .hero-image img{height:100%;position:absolute;inset:0}
-.hero-image:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,#f8e8ed 0%,transparent 35%)
-}
-.butterfly{
-  position:absolute;z-index:2;font-size:27px;
-  animation:float 5s ease-in-out infinite;opacity:.7
-}
-.b1{top:15%;left:15%}.b2{top:68%;left:10%;animation-delay:1s}
-.b3{top:30%;right:8%;animation-delay:2s}
+.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f8e8ed 0%,transparent 35%)}
+.butterfly{position:absolute;z-index:2;font-size:28px;animation:float 5s ease-in-out infinite;opacity:.75}
+.b1{top:15%;left:15%}.b2{top:68%;left:10%;animation-delay:1s}.b3{top:30%;right:8%;animation-delay:2s}
 @keyframes float{50%{transform:translateY(-18px) rotate(10deg)}}
-.section{padding:85px 0}
-.section-heading{text-align:center;margin-bottom:38px}
+.section{padding:78px 0}
+.section-heading{text-align:center;margin-bottom:35px}
 .section-heading h2{font-size:clamp(30px,4vw,43px);margin-bottom:12px}
 .section-heading p{color:var(--muted);font-size:13px}
-.brand-row{
-  display:flex;justify-content:space-around;align-items:center;
-  gap:25px;flex-wrap:wrap;padding:30px 0;
-  border-bottom:1px solid #f0e3e7;border-top:1px solid #f0e3e7
-}
-.brand-row span{
-  font-family:'Playfair Display',serif;font-size:20px;
-  color:#9b858c;letter-spacing:1px
-}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.category{
-  position:relative;height:250px;overflow:hidden;cursor:pointer;
-  background:#f1dfe5
-}
+.brand-row{display:flex;justify-content:space-around;align-items:center;gap:25px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid #f0e3e7;border-top:1px solid #f0e3e7}
+.brand-row span{font-family:'Playfair Display',serif;font-size:20px;color:#9b858c;letter-spacing:1px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.category{position:relative;height:245px;overflow:hidden;cursor:pointer;background:#f1dfe5}
 .category img{height:100%;transition:.5s}
 .category:hover img{transform:scale(1.06)}
-.category:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(transparent 35%,rgba(30,15,20,.65))
-}
-.category-label{
-  position:absolute;z-index:2;bottom:22px;left:20px;color:white
-}
-.category-label h3{font-size:23px;margin-bottom:5px}
-.category-label small{font-size:11px;letter-spacing:1px}
-.shop-section{background:#fff}
-.shop-tools{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:15px;flex-wrap:wrap;margin-bottom:25px
-}
-.search-box{
-  display:flex;align-items:center;gap:10px;
-  background:#fbf3f5;border:1px solid #f0e2e7;
-  padding:12px 15px;flex:1;max-width:350px
-}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(30,15,20,.65))}
+.category-label{position:absolute;z-index:2;bottom:20px;left:18px;color:white}
+.category-label h3{font-size:22px;margin-bottom:5px}
+.category-label small{font-size:10px;letter-spacing:1px}
+.shop-section{background:white}
+.shop-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.search-box{display:flex;align-items:center;gap:10px;background:#fbf3f5;border:1px solid #f0e2e7;padding:12px 15px;flex:1;max-width:350px}
 .search-box input{border:0;outline:0;background:transparent;width:100%;font-size:13px}
-.filters{display:flex;gap:10px;flex-wrap:wrap}
-.filters select{
-  padding:12px;border:1px solid #eadde1;background:white;
-  color:var(--brown);font-size:12px;outline:none
-}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filters select{padding:12px;border:1px solid #eadde1;background:white;color:var(--brown);font-size:12px;outline:none}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px 18px}
 .product-card{min-width:0}
-.product-image{
-  position:relative;aspect-ratio:4/4.7;overflow:hidden;
-  background:#f6e9ed
-}
+.product-image{position:relative;aspect-ratio:4/4.7;overflow:hidden;background:#f6e9ed}
 .product-image img{height:100%;transition:.4s}
 .product-card:hover .product-image img{transform:scale(1.04)}
-.badge{
-  position:absolute;top:12px;left:12px;background:white;
-  padding:7px 10px;font-size:9px;letter-spacing:1px;
-  text-transform:uppercase
-}
-.heart{
-  position:absolute;top:10px;right:10px;width:35px;height:35px;
-  border-radius:50%;background:white;color:var(--rose);font-size:18px
-}
+.badge{position:absolute;top:12px;left:12px;background:white;padding:7px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.heart{position:absolute;top:10px;right:10px;width:35px;height:35px;border-radius:50%;background:white;color:var(--rose);font-size:18px}
 .heart.active{background:var(--rose);color:white}
-.quick-add{
-  position:absolute;bottom:0;left:0;width:100%;
-  padding:13px;background:rgba(74,52,59,.93);
-  color:white;font-size:11px;letter-spacing:1px;
-  transform:translateY(100%);transition:.25s
-}
+.quick-add{position:absolute;bottom:0;left:0;width:100%;padding:13px;background:rgba(74,52,59,.93);color:white;font-size:11px;letter-spacing:1px;transform:translateY(100%);transition:.25s}
 .product-card:hover .quick-add{transform:translateY(0)}
-.product-info{padding:15px 2px}
-.product-brand{font-size:10px;color:var(--rose);letter-spacing:1.5px;text-transform:uppercase}
-.product-info h3{font-size:18px;margin:6px 0}
+.product-info{padding:14px 2px}
+.product-brand{font-size:10px;color:var(--rose);letter-spacing:1.3px;text-transform:uppercase}
+.product-info h3{font-size:17px;margin:6px 0}
 .product-info p{font-size:12px;color:var(--muted);margin-bottom:10px}
-.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .price{font-weight:700;font-size:14px}
 .rating{font-size:11px;color:#b68c45}
 .no-results{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted)}
-.feature{
-  display:grid;grid-template-columns:1fr 1fr;
-  background:#f5e6eb;align-items:center
-}
-.feature img{height:470px}
-.feature-copy{padding:50px 9%}
+.feature{display:grid;grid-template-columns:1fr 1fr;background:#f5e6eb;align-items:center}
+.feature img{height:450px}
+.feature-copy{padding:45px 9%}
 .feature-copy h2{font-size:clamp(32px,4vw,48px);line-height:1.15;margin-bottom:18px}
 .feature-copy p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:25px}
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
-.perk{text-align:center;padding:25px 12px;background:white}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px 0}
+.perk{text-align:center;padding:24px 12px;background:white}
 .perk span{font-size:25px}
 .perk h3{font-size:17px;margin:10px 0}
 .perk p{font-size:11px;color:var(--muted);line-height:1.6}
 .review-section{background:#fbf1f4}
 .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.review{
-  background:white;padding:28px;border:1px solid #f1e2e7
-}
+.review{background:white;padding:25px;border:1px solid #f1e2e7}
 .review .stars{color:#c49a4d;letter-spacing:2px;margin-bottom:12px}
 .review p{font-size:13px;line-height:1.8;color:var(--muted)}
-.review strong{display:block;margin-top:18px;font-size:12px}
-.review-form{
-  max-width:600px;margin:35px auto 0;background:white;padding:25px;
-  display:grid;gap:12px
-}
-.review-form input,.review-form textarea{
-  width:100%;padding:13px;border:1px solid #eadde1;outline:none
-}
+.review strong{display:block;margin-top:17px;font-size:12px}
+.review-form{max-width:600px;margin:35px auto 0;background:white;padding:25px;display:grid;gap:12px}
+.review-form input,.review-form textarea,.review-form select{width:100%;padding:13px;border:1px solid #eadde1;outline:none}
 .review-form textarea{min-height:90px;resize:vertical}
 .review-form button{justify-self:start}
-.newsletter{
-  padding:75px 20px;text-align:center;
-  background:linear-gradient(120deg,#f1dce4,#fff5f1)
-}
+.newsletter{padding:70px 20px;text-align:center;background:linear-gradient(120deg,#f1dce4,#fff5f1)}
 .newsletter h2{font-size:38px;margin-bottom:12px}
 .newsletter p{color:var(--muted);font-size:13px;margin-bottom:25px}
 .newsletter form{display:flex;max-width:460px;margin:auto}
 .newsletter input{flex:1;min-width:0;padding:15px;border:0;outline:0}
 .newsletter button{padding:0 20px;background:var(--brown);color:white}
-footer{background:var(--brown);color:white;padding:55px 0 25px}
+footer{background:var(--brown);color:white;padding:50px 0 25px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
 footer .logo{margin-bottom:15px}
 footer p{color:#d8c5cc;font-size:12px;line-height:1.8;max-width:320px}
 footer h4{font-size:12px;letter-spacing:1px;margin-bottom:17px}
 footer a{display:block;color:#d8c5cc;font-size:12px;margin:12px 0}
 .footer-bottom{border-top:1px solid #735c65;margin-top:35px;padding-top:20px;text-align:center;font-size:11px;color:#d8c5cc}
-
-/* Cart drawer and product modal */
-.overlay{
-  position:fixed;inset:0;background:rgba(35,20,28,.45);
-  z-index:100;opacity:0;visibility:hidden;transition:.25s
-}
+.overlay{position:fixed;inset:0;background:rgba(35,20,28,.45);z-index:100;opacity:0;visibility:hidden;transition:.25s}
 .overlay.show{opacity:1;visibility:visible}
-.drawer{
-  position:fixed;z-index:101;right:0;top:0;height:100%;
-  width:min(430px,100%);background:var(--cream);
-  transform:translateX(100%);transition:.3s;
-  display:flex;flex-direction:column
-}
+.drawer{position:fixed;z-index:101;right:0;top:0;height:100%;width:min(430px,100%);background:var(--cream);transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
 .drawer.open{transform:translateX(0)}
-.drawer-head{padding:25px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.drawer-head{padding:24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
 .drawer-head h2{font-size:26px}
 .close-btn{background:none;font-size:25px;color:var(--brown)}
 .cart-items{padding:20px;overflow:auto;flex:1}
@@ -262,76 +141,54 @@ footer a{display:block;color:#d8c5cc;font-size:12px;margin:12px 0}
 .cart-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:17px}
 .cart-footer .btn{width:100%}
 .cart-empty{text-align:center;padding:60px 20px;color:var(--muted)}
-.modal{
-  position:fixed;z-index:102;left:50%;top:50%;
-  transform:translate(-50%,-45%);opacity:0;visibility:hidden;
-  width:min(800px,92%);max-height:90vh;overflow:auto;
-  background:var(--cream);transition:.25s
-}
+.modal{position:fixed;z-index:102;left:50%;top:50%;transform:translate(-50%,-45%);opacity:0;visibility:hidden;width:min(800px,92%);max-height:90vh;overflow:auto;background:var(--cream);transition:.25s}
 .modal.open{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 .modal-content{display:grid;grid-template-columns:1fr 1fr}
 .modal-content img{height:100%;min-height:350px}
 .modal-copy{padding:35px}
-.modal-copy h2{font-size:32px;margin:10px 0}
+.modal-copy h2{font-size:31px;margin:10px 0}
 .modal-copy p{font-size:13px;color:var(--muted);line-height:1.8;margin:15px 0}
 .modal-price{font-size:22px;font-weight:700;margin:20px 0}
 .modal-copy .btn{margin-top:15px}
 .modal-close{position:absolute;right:15px;top:12px;z-index:2;background:white;width:35px;height:35px;border-radius:50%;font-size:20px}
-.toast{
-  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
-  background:var(--brown);color:white;padding:14px 22px;
-  font-size:12px;z-index:200;opacity:0;transition:.25s;pointer-events:none
-}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--brown);color:white;padding:14px 22px;font-size:12px;z-index:200;opacity:0;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.whatsapp{
-  position:fixed;right:20px;bottom:20px;z-index:40;
-  background:#25d366;color:white;width:55px;height:55px;
-  display:grid;place-items:center;border-radius:50%;
-  font-size:25px;box-shadow:var(--shadow)
-}
+.whatsapp{position:fixed;right:20px;bottom:20px;z-index:40;background:#25d366;color:white;width:55px;height:55px;display:grid;place-items:center;border-radius:50%;font-size:25px;box-shadow:var(--shadow)}
 @media(max-width:900px){
-  .nav-links{gap:15px}
-  .category-grid{grid-template-columns:repeat(2,1fr)}
-  .product-grid{grid-template-columns:repeat(2,1fr)}
-  .hero{min-height:480px}
-  .hero-copy{padding:55px 6%}
-  .feature img{height:390px}
+.category-grid{grid-template-columns:repeat(2,1fr)}
+.product-grid{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:460px}
+.hero-copy{padding:50px 6%}
+.feature img{height:370px}
 }
 @media(max-width:650px){
-  .nav{padding:13px 0}
-  .logo{font-size:23px}
-  .nav-links{
-    display:none;position:absolute;top:100%;left:0;width:100%;
-    background:var(--cream);padding:20px;flex-direction:column;
-    border-bottom:1px solid #eee
-  }
-  .nav-links.show{display:flex}
-  .menu-btn{display:block}
-  .hero{grid-template-columns:1fr}
-  .hero-copy{padding:55px 7% 35px}
-  .hero-image{height:280px;min-height:280px}
-  .hero-image:after{background:linear-gradient(180deg,#f8e8ed,transparent 30%)}
-  .section{padding:60px 0}
-  .category{height:190px}
-  .category-label h3{font-size:19px}
-  .shop-tools{align-items:stretch}
-  .search-box{max-width:none}
-  .filters select{flex:1;min-width:0}
-  .product-grid{gap:20px 12px}
-  .product-info h3{font-size:16px}
-  .quick-add{transform:translateY(0);font-size:10px}
-  .feature{grid-template-columns:1fr}
-  .feature img{height:300px}
-  .feature-copy{padding:40px 7%}
-  .perks{grid-template-columns:1fr}
-  .review-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .footer-grid>div:first-child{grid-column:1/-1}
-  .modal-content{grid-template-columns:1fr}
-  .modal-content img{height:250px;min-height:250px}
-  .modal-copy{padding:25px}
-  .modal-copy h2{font-size:26px}
-  .newsletter h2{font-size:30px}
+.nav{padding:13px 0}.logo{font-size:22px}
+.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--cream);padding:20px;flex-direction:column;border-bottom:1px solid #eee}
+.nav-links.show{display:flex}.menu-btn{display:block}
+.hero{grid-template-columns:1fr}
+.hero-copy{padding:50px 7% 30px}
+.hero-image{height:270px;min-height:270px}
+.hero-image:after{background:linear-gradient(180deg,#f8e8ed,transparent 30%)}
+.section{padding:55px 0}
+.category{height:185px}
+.category-label h3{font-size:19px}
+.shop-tools{align-items:stretch}
+.search-box{max-width:none}
+.filters select{flex:1;min-width:0}
+.product-grid{gap:20px 12px}
+.product-info h3{font-size:15px}
+.quick-add{transform:translateY(0);font-size:10px}
+.feature{grid-template-columns:1fr}
+.feature img{height:280px}
+.feature-copy{padding:38px 7%}
+.perks{grid-template-columns:1fr}
+.review-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.footer-grid>div:first-child{grid-column:1/-1}
+.modal-content{grid-template-columns:1fr}
+.modal-content img{height:240px;min-height:240px}
+.modal-copy{padding:25px}
+.newsletter h2{font-size:30px}
 }
 </style>
 </head>
@@ -340,412 +197,315 @@ footer a{display:block;color:#d8c5cc;font-size:12px;margin:12px 0}
 <div class="announcement">A LITTLE LUXURY, EVERY DAY ✨ · BEAUTY & FRAGRANCE</div>
 
 <header>
-  <div class="container nav">
-    <a class="logo" href="#">Bella's <span>Store</span> 🦋</a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#categories">Categories</a>
-      <a href="#shop">Shop</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">♡<span class="count" id="wishCount">0</span></button>
-      <button class="icon-btn" id="cartBtn" aria-label="Shopping cart">🛍️<span class="count" id="cartCount">0</span></button>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-    </div>
-  </div>
+<div class="container nav">
+<a class="logo" href="#">Bella's <span>Store</span> 🦋</a>
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+</nav>
+<div class="nav-actions">
+<button class="icon-btn" id="wishlistBtn">♡<span class="count" id="wishCount">0</span></button>
+<button class="icon-btn" id="cartBtn">🛍️<span class="count" id="cartCount">0</span></button>
+<button class="icon-btn menu-btn" id="menuBtn">☰</button>
+</div>
+</div>
 </header>
 
 <section class="hero" id="home">
-  <div class="hero-copy">
-    <div class="eyebrow">Your beauty, your signature</div>
-    <h1>Find your<br><em>beautiful</em> moment.</h1>
-    <p>Discover fragrances that stay with you, skincare that feels like self-care, and little luxuries made for every day.</p>
-    <a href="#shop" class="btn">Explore the collection ↗</a>
-  </div>
-  <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=85" alt="Elegant perfume bottle">
-    <span class="butterfly b1">🦋</span><span class="butterfly b2">🦋</span><span class="butterfly b3">🦋</span>
-  </div>
+<div class="hero-copy">
+<div class="eyebrow">Your beauty, your signature</div>
+<h1>Find your<br><em>beautiful</em> moment.</h1>
+<p>Discover fragrances that stay with you, skincare that feels like self-care, and little luxuries made for every day.</p>
+<a href="#shop" class="btn">Explore the collection ↗</a>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=85" alt="Perfume">
+<span class="butterfly b1">🦋</span><span class="butterfly b2">🦋</span><span class="butterfly b3">🦋</span>
+</div>
 </section>
 
 <section class="container">
-  <div class="brand-row">
-    <span>DIOR</span><span>CHANEL</span><span>YSL</span><span>GUCCI</span><span>VERSACE</span>
-  </div>
+<div class="brand-row"><span>DIOR</span><span>CHANEL</span><span>YSL</span><span>GUCCI</span><span>VERSACE</span></div>
 </section>
 
 <section class="section container" id="categories">
-  <div class="section-heading">
-    <div class="eyebrow">Shop by mood</div>
-    <h2>Your next favourite is here</h2>
-    <p>Little things that make you feel lovely.</p>
-  </div>
-  <div class="category-grid">
-    <div class="category" data-category="Perfume">
-      <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80" alt="Perfumes">
-      <div class="category-label"><h3>Perfumes</h3><small>Find your signature scent ↗</small></div>
-    </div>
-    <div class="category" data-category="Skincare">
-      <img src="https://images.unsplash.com/photo-160 station?auto=format&fit=crop&w=700&q=80" alt="Skincare" onerror="this.src='https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80'">
-      <div class="category-label"><h3>Skincare</h3><small>Glow from within ↗</small></div>
-    </div>
-    <div class="category" data-category="Body Care">
-      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80" alt="Body care">
-      <div class="category-label"><h3>Body Care</h3><small>Everyday indulgence ↗</small></div>
-    </div>
-    <div class="category" data-category="Beauty">
-      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80" alt="Beauty products">
-      <div class="category-label"><h3>Beauty Finds</h3><small>Discover something new ↗</small></div>
-    </div>
-  </div>
+<div class="section-heading"><div class="eyebrow">Shop by mood</div><h2>Your next favourite is here</h2><p>Little things that make you feel lovely.</p></div>
+<div class="category-grid">
+<div class="category" data-category="Perfume"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80" alt="Perfumes"><div class="category-label"><h3>Perfumes</h3><small>Find your signature scent ↗</small></div></div>
+<div class="category" data-category="Skincare"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80" alt="Skincare"><div class="category-label"><h3>Skincare</h3><small>Glow from within ↗</small></div></div>
+<div class="category" data-category="Body Care"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80" alt="Body care"><div class="category-label"><h3>Body Care</h3><small>Everyday indulgence ↗</small></div></div>
+<div class="category" data-category="Makeup"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80" alt="Makeup"><div class="category-label"><h3>Makeup</h3><small>Your beauty finds ↗</small></div></div>
+</div>
 </section>
 
 <section class="section shop-section" id="shop">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">The Bella edit</div>
-      <h2>Shop the collection</h2>
-      <p>Beautiful finds from brands you love.</p>
-    </div>
-
-    <div class="shop-tools">
-      <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search products or brands..."></label>
-      <div class="filters">
-        <select id="categoryFilter">
-          <option value="all">All categories</option>
-          <option>Perfume</option><option>Skincare</option><option>Body Care</option><option>Beauty</option>
-        </select>
-        <select id="brandFilter"><option value="all">All brands</option></select>
-        <select id="sortFilter">
-          <option value="featured">Featured</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
-          <option value="rating">Top rated</option>
-        </select>
-      </div>
-    </div>
-    <div class="product-grid" id="productGrid"></div>
-  </div>
+<div class="container">
+<div class="section-heading"><div class="eyebrow">The Bella edit</div><h2>Shop the collection</h2><p>Beautiful finds from brands you love.</p></div>
+<div class="shop-tools">
+<label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search products or brands..."></label>
+<div class="filters">
+<select id="categoryFilter">
+<option value="all">All categories</option><option>Perfume</option><option>Skincare</option><option>Body Care</option><option>Makeup</option><option>Lip Care</option><option>Haircare</option>
+</select>
+<select id="brandFilter"><option value="all">All brands</option></select>
+<select id="sortFilter"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
+</div>
+</div>
+<div class="product-grid" id="productGrid"></div>
+</div>
 </section>
 
 <section class="feature">
-  <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1000&q=85" alt="Skincare essentials">
-  <div class="feature-copy">
-    <div class="eyebrow">Your daily ritual</div>
-    <h2>Make self-care<br>your favourite habit.</h2>
-    <p>From a fresh morning routine to a relaxing night ritual, discover skincare and body care that helps you feel good in your own skin.</p>
-    <a href="#shop" class="btn">Shop beauty essentials</a>
-  </div>
+<img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1000&q=85" alt="Skincare">
+<div class="feature-copy"><div class="eyebrow">Your daily ritual</div><h2>Make self-care<br>your favourite habit.</h2><p>From a fresh morning routine to a relaxing night ritual, discover skincare and body care for your everyday routine.</p><a href="#shop" class="btn">Shop beauty essentials</a></div>
 </section>
 
 <section class="container">
-  <div class="perks">
-    <div class="perk"><span>🎁</span><h3>Beautifully picked</h3><p>Thoughtful beauty finds from trusted brands.</p></div>
-    <div class="perk"><span>💌</span><h3>Personal service</h3><p>Need help choosing? Send Bella a message.</p></div>
-    <div class="perk"><span>✨</span><h3>Feel-good beauty</h3><p>Little luxuries for your everyday routine.</p></div>
-  </div>
+<div class="perks">
+<div class="perk"><span>🎁</span><h3>Beautifully picked</h3><p>Beauty finds from brands you love.</p></div>
+<div class="perk"><span>💌</span><h3>Personal service</h3><p>Need help choosing? Message Bella.</p></div>
+<div class="perk"><span>✨</span><h3>Feel-good beauty</h3><p>Little luxuries for everyday life.</p></div>
+</div>
 </section>
 
 <section class="section review-section" id="reviews">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">Love notes</div>
-      <h2>What customers say</h2>
-      <p>Real beauty, real experiences.</p>
-    </div>
-    <div class="review-grid" id="reviewGrid">
-      <article class="review"><div class="stars">★★★★★</div><p>“My perfume smells amazing and the whole experience was lovely. I’ll definitely shop again.”</p><strong>— Bella's customer</strong></article>
-      <article class="review"><div class="stars">★★★★★</div><p>“I finally found my skincare favourites in one place. The product recommendations were helpful.”</p><strong>— Bella's customer</strong></article>
-      <article class="review"><div class="stars">★★★★★</div><p>“Such a beautiful collection. I love how easy it was to choose what I wanted.”</p><strong>— Bella's customer</strong></article>
-    </div>
-    <form class="review-form" id="reviewForm">
-      <h3>Leave a little love ♡</h3>
-      <input id="reviewName" required maxlength="40" placeholder="Your name">
-      <select id="reviewRating" required>
-        <option value="5">★★★★★ — 5 stars</option><option value="4">★★★★ — 4 stars</option><option value="3">★★★ — 3 stars</option><option value="2">★★ — 2 stars</option><option value="1">★ — 1 star</option>
-      </select>
-      <textarea id="reviewText" required maxlength="400" placeholder="Share your experience..."></textarea>
-      <button class="btn" type="submit">Submit review</button>
-    </form>
-  </div>
+<div class="container">
+<div class="section-heading"><div class="eyebrow">Love notes</div><h2>What customers say</h2><p>Share your Bella's Store experience.</p></div>
+<div class="review-grid" id="reviewGrid">
+<article class="review"><div class="stars">★★★★★</div><p>“My perfume smells amazing and the whole experience was lovely.”</p><strong>— Bella's customer</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>“I found my skincare favourites in one place. Lovely service.”</p><strong>— Bella's customer</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p>“Such a beautiful collection. I love shopping here.”</p><strong>— Bella's customer</strong></article>
+</div>
+<form class="review-form" id="reviewForm">
+<h3>Leave a little love ♡</h3>
+<input id="reviewName" required maxlength="40" placeholder="Your name">
+<select id="reviewRating"><option value="5">★★★★★ — 5 stars</option><option value="4">★★★★ — 4 stars</option><option value="3">★★★ — 3 stars</option><option value="2">★★ — 2 stars</option><option value="1">★ — 1 star</option></select>
+<textarea id="reviewText" required maxlength="400" placeholder="Share your experience..."></textarea>
+<button class="btn" type="submit">Submit review</button>
+</form>
+</div>
 </section>
 
 <section class="newsletter">
-  <div class="eyebrow">A note from Bella</div>
-  <h2>Stay in the beauty loop</h2>
-  <p>New arrivals, lovely finds and little treats.</p>
-  <form id="newsletterForm">
-    <input type="email" id="newsletterEmail" required placeholder="Your email address">
-    <button type="submit">Join ♡</button>
-  </form>
+<div class="eyebrow">A note from Bella</div><h2>Stay in the beauty loop</h2><p>New arrivals, lovely finds and little treats.</p>
+<form id="newsletterForm"><input type="email" id="newsletterEmail" required placeholder="Your email address"><button type="submit">Join ♡</button></form>
 </section>
 
 <footer id="contact">
-  <div class="container">
-    <div class="footer-grid">
-      <div><a class="logo" href="#">Bella's <span>Store</span> 🦋</a><p>Your destination for beautiful fragrances, skincare and everyday beauty essentials.</p></div>
-      <div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#categories">Categories</a><a href="#reviews">Reviews</a></div>
-      <div><h4>GET IN TOUCH</h4><a href="#" id="footerWhatsApp">WhatsApp Bella</a><a href="mailto:hello@bellasstore.com">Email us</a><a href="#home">Back to top ↑</a></div>
-    </div>
-    <div class="footer-bottom">© <span id="year"></span> Bella's Store. All rights reserved.</div>
-  </div>
+<div class="container">
+<div class="footer-grid">
+<div><a class="logo" href="#">Bella's <span>Store</span> 🦋</a><p>Your destination for beautiful fragrances, skincare, makeup and everyday beauty essentials.</p></div>
+<div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#categories">Categories</a><a href="#reviews">Reviews</a></div>
+<div><h4>CONTACT BELLA</h4><a href="#" id="footerWhatsApp1">WhatsApp: 08143095943</a><a href="#" id="footerWhatsApp2">WhatsApp: 08082609534</a><a href="mailto:hello@bellasstore.com">Email us</a></div>
+</div>
+<div class="footer-bottom">© <span id="year"></span> Bella's Store. All rights reserved.</div>
+</div>
 </footer>
 
-<a class="whatsapp" id="floatingWhatsApp" href="#" aria-label="Chat on WhatsApp">☏</a>
-
+<a class="whatsapp" id="floatingWhatsApp" href="#" aria-label="WhatsApp Bella">☏</a>
 <div class="overlay" id="overlay"></div>
 
 <aside class="drawer" id="cartDrawer">
-  <div class="drawer-head"><h2>Your bag 🛍️</h2><button class="close-btn" id="closeCart">×</button></div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-footer">
-    <div class="cart-total"><span>Total</span><span id="cartTotal">₦0</span></div>
-    <button class="btn" id="checkoutBtn">Checkout on WhatsApp ↗</button>
-  </div>
+<div class="drawer-head"><h2>Your bag 🛍️</h2><button class="close-btn" id="closeCart">×</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cartTotal">₦0</span></div><button class="btn" id="checkoutBtn">Checkout on WhatsApp ↗</button></div>
 </aside>
 
-<div class="modal" id="productModal">
-  <button class="modal-close" id="closeModal">×</button>
-  <div class="modal-content" id="modalContent"></div>
-</div>
+<div class="modal" id="productModal"><button class="modal-close" id="closeModal">×</button><div class="modal-content" id="modalContent"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================
-   BELLA'S STORE SETTINGS
-   ========================= */
+/* BELLA'S STORE SETTINGS */
+const WHATSAPP_NUMBERS=["2348143095943","2348082609534"];
 
-// Replace with Bella's WhatsApp number, country code included.
-// Example Nigeria: 2348012345678 (no + sign)
-const WHATSAPP_NUMBER = "2348012345678";
+/* OPTIONAL SUPABASE CONNECTION */
+const SUPABASE_URL="";
+const SUPABASE_ANON_KEY="";
 
-// Add Supabase project details when ready.
-// Leave blank to use demo products and local browser storage.
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const money=n=>"₦"+Number(n).toLocaleString("en-NG");
+const fallback="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80";
 
-const money = value => "₦" + Number(value).toLocaleString("en-NG");
-const imageFallback = "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80";
+const products=[
+["p1","Miss Dior Blooming Bouquet","Dior","Perfume",85000,"100ml",4.9,"Bestseller","A delicate floral fragrance.","https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"],
+["p2","Chanel No. 5","Chanel","Perfume",120000,"100ml",4.8,"Iconic","A timeless sophisticated fragrance.",fallback],
+["p3","Libre Eau de Parfum","YSL","Perfume",95000,"90ml",4.9,"Popular","A bold modern floral fragrance.",fallback],
+["p4","Bright Crystal","Versace","Perfume",78000,"90ml",4.7,"Fresh","A fresh fruity feminine fragrance.",fallback],
+["p5","Good Girl","Carolina Herrera","Perfume",115000,"80ml",4.8,"Luxury","A warm alluring fragrance.",fallback],
+["p6","Black Opium","YSL","Perfume",110000,"90ml",4.8,"Evening","A rich sweet evening scent.",fallback],
+["p7","Sauvage EDT","Dior","Perfume",105000,"100ml",4.8,"Men","A fresh bold masculine fragrance.",fallback],
+["p8","Bleu de Chanel","Chanel","Perfume",135000,"100ml",4.9,"Men","A refined woody fragrance.",fallback],
+["p9","Aventus","Creed","Perfume",350000,"100ml",4.9,"Premium","A premium fruity woody fragrance.",fallback],
+["p10","Baccarat Rouge 540","MFK","Perfume",420000,"70ml",4.9,"Luxury","A distinctive amber floral scent.",fallback],
 
-const demoProducts = [
-  {id:"p1",name:"Miss Dior Blooming Bouquet",brand:"Dior",category:"Perfume",price:85000,size:"100ml",rating:4.9,tag:"Bestseller",description:"A delicate, fresh floral fragrance with a soft and elegant finish.",image:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"},
-  {id:"p2",name:"Chanel No. 5",brand:"Chanel",category:"Perfume",price:120000,size:"100ml",rating:4.8,tag:"Iconic",description:"A timeless fragrance with a sophisticated, luxurious character.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80"},
-  {id:"p3",name:"Libre Eau de Parfum",brand:"YSL",category:"Perfume",price:95000,size:"90ml",rating:4.9,tag:"Popular",description:"A bold, warm fragrance with a beautiful modern floral scent.",image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=80"},
-  {id:"p4",name:"Bright Crystal",brand:"Versace",category:"Perfume",price:78000,size:"90ml",rating:4.7,tag:"Fresh",description:"A bright, feminine fragrance with fresh and fruity notes.",image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=80"},
-  {id:"p5",name:"Niacinamide 10% + Zinc",brand:"The Ordinary",category:"Skincare",price:18000,size:"30ml",rating:4.8,tag:"Glow",description:"A lightweight serum for a simple, balanced skincare routine.",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"},
-  {id:"p6",name:"Hydrating Cleanser",brand:"CeraVe",category:"Skincare",price:22000,size:"236ml",rating:4.8,tag:"Gentle",description:"A gentle cleanser designed for everyday skin care.",image:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"},
-  {id:"p7",name:"Snail Mucin Essence",brand:"COSRX",category:"Skincare",price:26000,size:"100ml",rating:4.7,tag:"Favourite",description:"A hydrating essence for a soft, dewy-looking complexion.",image:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80"},
-  {id:"p8",name:"Cicaplast Baume B5",brand:"La Roche-Posay",category:"Skincare",price:24000,size:"40ml",rating:4.9,tag:"Care",description:"A comforting balm for your skin-care routine.",image:"https://images.unsplash.com/photo-160 station?auto=format&fit=crop&w=700&q=80"},
-  {id:"p9",name:"Shea Body Butter",brand:"Body Care",category:"Body Care",price:15000,size:"200ml",rating:4.6,tag:"Soft skin",description:"A rich body butter for a moisturised, soft feeling.",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"},
-  {id:"p10",name:"Velvet Lip Gloss",brand:"Beauty Finds",category:"Beauty",price:8500,size:"5ml",rating:4.5,tag:"New",description:"A glossy finishing touch for your everyday look.",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"}
-];
+["p11","Niacinamide 10% + Zinc","The Ordinary","Skincare",18000,"30ml",4.8,"Popular","A lightweight niacinamide serum.",fallback],
+["p12","Hyaluronic Acid + B5","The Ordinary","Skincare",20000,"30ml",4.8,"Hydration","A hydrating serum.",fallback],
+["p13","Glycolic Acid Toner","The Ordinary","Skincare",18000,"100ml",4.7,"Toner","An exfoliating toner. Use as directed.",fallback],
+["p14","Hydrating Cleanser","CeraVe","Skincare",24000,"236ml",4.8,"Gentle","A gentle cleanser for normal to dry skin.",fallback],
+["p15","Foaming Cleanser","CeraVe","Skincare",25000,"236ml",4.8,"Cleanser","A foaming facial cleanser.",fallback],
+["p16","Moisturising Cream","CeraVe","Skincare",30000,"340g",4.8,"Moisturiser","A moisturising cream for face and body.",fallback],
+["p17","Snail 96 Essence","COSRX","Skincare",34000,"100ml",4.8,"K-Beauty","A hydrating essence.",fallback],
+["p18","Low pH Cleanser","COSRX","Skincare",17500,"150ml",4.7,"K-Beauty","A gentle daily gel cleanser.",fallback],
+["p19","Cicaplast Baume B5+","La Roche-Posay","Skincare",30000,"40ml",4.9,"Skin care","A soothing balm for skin comfort.",fallback],
+["p20","Anthelios SPF 50+","La Roche-Posay","Skincare",35000,"50ml",4.8,"Sun care","Daily sun protection. Apply as directed.",fallback],
+["p21","Hydro Boost Water Gel","Neutrogena","Skincare",27000,"50ml",4.7,"Hydration","A lightweight hydrating gel moisturiser.",fallback],
+["p22","Dynasty Cream","Beauty of Joseon","Skincare",24000,"50ml",4.8,"K-Beauty","A nourishing daily moisturising cream.",fallback],
+["p23","Heartleaf Toner","Anua","Skincare",22500,"250ml",4.7,"K-Beauty","A soothing daily toner.",fallback],
+["p24","Centella Ampoule","SKIN1004","Skincare",21000,"55ml",4.8,"K-Beauty","A lightweight centella ampoule.",fallback],
+["p25","Micellar Cleansing Water","Bioderma","Skincare",24000,"250ml",4.7,"Cleanser","A micellar cleanser for makeup removal.",fallback],
 
-let products = [...demoProducts];
-let cart = JSON.parse(localStorage.getItem("bellaCart") || "[]");
-let wishlist = JSON.parse(localStorage.getItem("bellaWishlist") || "[]");
-let activeProduct = null;
-let supabaseClient = null;
+["p26","Shea Body Butter","Body Care","Body Care",15000,"200ml",4.6,"Soft skin","A rich body butter.",fallback],
+["p27","Body Lotion","Nivea","Body Care",8500,"400ml",4.6,"Everyday","A daily body moisturiser.",fallback],
+["p28","Cocoa Glow Lotion","Vaseline","Body Care",9000,"400ml",4.7,"Glow","A cocoa-scented body moisturiser.",fallback],
+["p29","Beauty Bar","Dove","Body Care",3500,"Pack",4.6,"Daily care","A gentle cleansing beauty bar.",fallback],
+["p30","Shower Gel","Nivea","Body Care",6800,"500ml",4.6,"Bath","A refreshing shower gel.",fallback],
+["p31","Body Mist","Victoria's Secret","Body Care",18000,"250ml",4.7,"Fragrance","A fragrant everyday body mist.",fallback],
+["p32","Roll-On Deodorant","Nivea","Body Care",4000,"50ml",4.5,"Daily care","An everyday deodorant.",fallback],
 
-if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
-  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+["p33","Fit Me Foundation","Maybelline","Makeup",18000,"30ml",4.7,"Makeup","Foundation available in different shades.",fallback],
+["p34","Fit Me Concealer","Maybelline","Makeup",12000,"6.8ml",4.6,"Makeup","Concealer available in different shades.",fallback],
+["p35","Sky High Mascara","Maybelline","Makeup",17500,"1 piece",4.8,"Bestseller","A lengthening mascara.",fallback],
+["p36","Setting Spray","NYX","Makeup",18000,"60ml",4.6,"Makeup","A makeup finishing spray.",fallback],
+["p37","Powder Blush","Milani","Makeup",15000,"1 piece",4.7,"Makeup","A powder blush for a soft colour finish.",fallback],
+["p38","Pressed Powder","Maybelline","Makeup",14000,"1 piece",4.6,"Makeup","A pressed face powder in various shades.",fallback],
+
+["p39","Lip Sleeping Mask","Laneige","Lip Care",32500,"20g",4.8,"Night care","An overnight lip moisturising mask.",fallback],
+["p40","Lip Balm","Nivea","Lip Care",3300,"4.8g",4.5,"Everyday","A daily lip balm.",fallback],
+["p41","Lip Gloss","Beauty Finds","Lip Care",8500,"5ml",4.5,"Glossy","A glossy finishing touch.",fallback],
+
+["p42","Argan Oil Shampoo","OGX","Haircare",13500,"385ml",4.6,"Haircare","A nourishing shampoo.",fallback],
+["p43","Argan Oil Conditioner","OGX","Haircare",13500,"385ml",4.6,"Haircare","A moisturising conditioner.",fallback],
+["p44","Hair Food Mask","Garnier","Haircare",12000,"390ml",4.6,"Haircare","A nourishing hair mask.",fallback],
+["p45","Leave-In Conditioner","Cantu","Haircare",15000,"340g",4.7,"Haircare","A leave-in conditioner for textured hair.",fallback]
+].map(p=>({id:p[0],name:p[1],brand:p[2],category:p[3],price:p[4],size:p[5],rating:p[6],tag:p[7],description:p[8],image:p[9]}));
+
+let cart=JSON.parse(localStorage.getItem("bellaCart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("bellaWishlist")||"[]");
+let supabaseClient=null;
+
+if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase){
+supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 }
 
-function toast(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;el.classList.add("show");
-  setTimeout(()=>el.classList.remove("show"),2300);
-}
-
-function saveCart(){
-  localStorage.setItem("bellaCart",JSON.stringify(cart));
-  updateCartCount();renderCart();
-}
-function saveWishlist(){
-  localStorage.setItem("bellaWishlist",JSON.stringify(wishlist));
-  document.getElementById("wishCount").textContent=wishlist.length;
-}
-function updateCartCount(){
-  document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
-}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+function saveCart(){localStorage.setItem("bellaCart",JSON.stringify(cart));updateCount();renderCart()}
+function saveWishlist(){localStorage.setItem("bellaWishlist",JSON.stringify(wishlist));document.getElementById("wishCount").textContent=wishlist.length}
+function updateCount(){document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0)}
 
 function renderBrands(){
-  const brands=[...new Set(products.map(p=>p.brand))].sort();
-  document.getElementById("brandFilter").innerHTML='<option value="all">All brands</option>'+
-    brands.map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("");
-}
-
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
+let brands=[...new Set(products.map(p=>p.brand))].sort();
+document.getElementById("brandFilter").innerHTML='<option value="all">All brands</option>'+brands.map(b=>`<option>${escapeHTML(b)}</option>`).join("");
 }
 
 function renderProducts(){
-  const query=document.getElementById("searchInput").value.toLowerCase().trim();
-  const category=document.getElementById("categoryFilter").value;
-  const brand=document.getElementById("brandFilter").value;
-  const sort=document.getElementById("sortFilter").value;
-
-  let list=products.filter(p=>
-    (category==="all"||p.category===category)&&
-    (brand==="all"||p.brand===brand)&&
-    (p.name+" "+p.brand+" "+p.category).toLowerCase().includes(query)
-  );
-
-  if(sort==="low")list.sort((a,b)=>a.price-b.price);
-  if(sort==="high")list.sort((a,b)=>b.price-a.price);
-  if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
-
-  const grid=document.getElementById("productGrid");
-  if(!list.length){
-    grid.innerHTML='<div class="no-results">No products found. Try another search ✨</div>';
-    return;
-  }
-
-  grid.innerHTML=list.map(p=>`
-    <article class="product-card">
-      <div class="product-image">
-        <img src="${escapeHTML(p.image||imageFallback)}" alt="${escapeHTML(p.name)}" onerror="this.src='${imageFallback}'">
-        ${p.tag?`<span class="badge">${escapeHTML(p.tag)}</span>`:""}
-        <button class="heart ${wishlist.includes(p.id)?"active":""}" onclick="toggleWishlist('${p.id}')" aria-label="Add to wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button>
-        <button class="quick-add" onclick="addToCart('${p.id}')">ADD TO BAG +</button>
-      </div>
-      <div class="product-info" onclick="openProduct('${p.id}')" style="cursor:pointer">
-        <div class="product-brand">${escapeHTML(p.brand)}</div>
-        <h3>${escapeHTML(p.name)}</h3>
-        <p>${escapeHTML(p.size||p.category)}</p>
-        <div class="product-bottom"><span class="price">${money(p.price)}</span><span class="rating">★ ${p.rating||"4.8"}</span></div>
-      </div>
-    </article>
-  `).join("");
+let q=document.getElementById("searchInput").value.toLowerCase().trim();
+let cat=document.getElementById("categoryFilter").value;
+let brand=document.getElementById("brandFilter").value;
+let sort=document.getElementById("sortFilter").value;
+let list=products.filter(p=>(cat==="all"||p.category===cat)&&(brand==="all"||p.brand===brand)&&(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q));
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+let grid=document.getElementById("productGrid");
+if(!list.length){grid.innerHTML='<div class="no-results">No products found. Try another search ✨</div>';return}
+grid.innerHTML=list.map(p=>`
+<article class="product-card">
+<div class="product-image">
+<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.src='${fallback}'">
+${p.tag?`<span class="badge">${escapeHTML(p.tag)}</span>`:""}
+<button class="heart ${wishlist.includes(p.id)?"active":""}" onclick="toggleWishlist('${p.id}')">${wishlist.includes(p.id)?"♥":"♡"}</button>
+<button class="quick-add" onclick="addToCart('${p.id}')">ADD TO BAG +</button>
+</div>
+<div class="product-info" onclick="openProduct('${p.id}')" style="cursor:pointer">
+<div class="product-brand">${escapeHTML(p.brand)}</div><h3>${escapeHTML(p.name)}</h3>
+<p>${escapeHTML(p.size)}</p>
+<div class="product-bottom"><span class="price">${money(p.price)}</span><span class="rating">★ ${p.rating}</span></div>
+</div></article>`).join("");
 }
 
 function toggleWishlist(id){
-  wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
-  saveWishlist();renderProducts();toast(wishlist.includes(id)?"Added to wishlist ♡":"Removed from wishlist");
+wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+saveWishlist();renderProducts();toast(wishlist.includes(id)?"Added to wishlist ♡":"Removed from wishlist");
 }
-
 function showWishlist(){
-  document.getElementById("searchInput").value="";
-  document.getElementById("categoryFilter").value="all";
-  document.getElementById("brandFilter").value="all";
-  const grid=document.getElementById("productGrid");
-  const list=products.filter(p=>wishlist.includes(p.id));
-  grid.innerHTML=list.length?list.map(p=>`
-    <article class="product-card"><div class="product-image">
-    <img src="${escapeHTML(p.image||imageFallback)}" alt="${escapeHTML(p.name)}">
-    <button class="heart active" onclick="toggleWishlist('${p.id}')">♥</button>
-    <button class="quick-add" onclick="addToCart('${p.id}')">ADD TO BAG +</button></div>
-    <div class="product-info" onclick="openProduct('${p.id}')"><div class="product-brand">${escapeHTML(p.brand)}</div>
-    <h3>${escapeHTML(p.name)}</h3><div class="price">${money(p.price)}</div></div></article>`).join("")
-    :'<div class="no-results">Your wishlist is waiting for a little love ♡</div>';
-  document.getElementById("shop").scrollIntoView();
+document.getElementById("searchInput").value="";
+document.getElementById("categoryFilter").value="all";
+document.getElementById("brandFilter").value="all";
+let list=products.filter(p=>wishlist.includes(p.id));
+document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+<article class="product-card"><div class="product-image"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">
+<button class="heart active" onclick="toggleWishlist('${p.id}')">♥</button><button class="quick-add" onclick="addToCart('${p.id}')">ADD TO BAG +</button></div>
+<div class="product-info" onclick="openProduct('${p.id}')"><div class="product-brand">${escapeHTML(p.brand)}</div><h3>${escapeHTML(p.name)}</h3><div class="price">${money(p.price)}</div></div></article>`).join(""):'<div class="no-results">Your wishlist is waiting for a little love ♡</div>';
+document.getElementById("shop").scrollIntoView();
 }
 
 function addToCart(id){
-  const product=products.find(p=>p.id===id);if(!product)return;
-  const item=cart.find(x=>x.id===id);
-  if(item)item.qty++;else cart.push({id,qty:1});
-  saveCart();toast("Added to your bag 🛍️");
+let p=products.find(x=>x.id===id);if(!p)return;
+let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});
+saveCart();toast("Added to your bag 🛍️");
 }
-
-function changeQty(id,change){
-  const item=cart.find(x=>x.id===id);if(!item)return;
-  item.qty+=change;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-  saveCart();
-}
+function changeQty(id,n){let item=cart.find(x=>x.id===id);if(!item)return;item.qty+=n;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart()}
 function removeCartItem(id){cart=cart.filter(x=>x.id!==id);saveCart()}
 
 function renderCart(){
-  const box=document.getElementById("cartItems");
-  if(!cart.length){
-    box.innerHTML='<div class="cart-empty"><div style="font-size:40px">🛍️</div><h3>Your bag is empty</h3><p style="margin-top:10px">Let’s find something lovely.</p></div>';
-    document.getElementById("cartTotal").textContent=money(0);return;
-  }
-  let total=0;
-  box.innerHTML=cart.map(item=>{
-    const p=products.find(x=>x.id===item.id);if(!p)return "";
-    total+=p.price*item.qty;
-    return `<div class="cart-item">
-      <img src="${escapeHTML(p.image||imageFallback)}" alt="${escapeHTML(p.name)}">
-      <div><h4>${escapeHTML(p.name)}</h4><small>${money(p.price)}</small>
-        <div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${item.qty}</span><button onclick="changeQty('${p.id}',1)">+</button></div>
-        <button class="remove" onclick="removeCartItem('${p.id}')">Remove</button>
-      </div><strong style="font-size:12px">${money(p.price*item.qty)}</strong>
-    </div>`;
-  }).join("");
-  document.getElementById("cartTotal").textContent=money(total);
+let box=document.getElementById("cartItems");
+if(!cart.length){box.innerHTML='<div class="cart-empty"><div style="font-size:40px">🛍️</div><h3>Your bag is empty</h3><p style="margin-top:10px">Let’s find something lovely.</p></div>';document.getElementById("cartTotal").textContent=money(0);return}
+let total=0;
+box.innerHTML=cart.map(item=>{
+let p=products.find(x=>x.id===item.id);if(!p)return "";
+total+=p.price*item.qty;
+return `<div class="cart-item"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">
+<div><h4>${escapeHTML(p.name)}</h4><small>${money(p.price)}</small>
+<div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${item.qty}</span><button onclick="changeQty('${p.id}',1)">+</button></div>
+<button class="remove" onclick="removeCartItem('${p.id}')">Remove</button></div>
+<strong style="font-size:12px">${money(p.price*item.qty)}</strong></div>`;
+}).join("");
+document.getElementById("cartTotal").textContent=money(total);
 }
 
-function openCart(){
-  document.getElementById("overlay").classList.add("show");
-  document.getElementById("cartDrawer").classList.add("open");
-}
-function closePanels(){
-  document.getElementById("overlay").classList.remove("show");
-  document.getElementById("cartDrawer").classList.remove("open");
-  document.getElementById("productModal").classList.remove("open");
-}
+function openCart(){document.getElementById("overlay").classList.add("show");document.getElementById("cartDrawer").classList.add("open")}
+function closePanels(){document.getElementById("overlay").classList.remove("show");document.getElementById("cartDrawer").classList.remove("open");document.getElementById("productModal").classList.remove("open")}
 
 function openProduct(id){
-  const p=products.find(x=>x.id===id);if(!p)return;
-  activeProduct=p;
-  document.getElementById("modalContent").innerHTML=`
-    <img src="${escapeHTML(p.image||imageFallback)}" alt="${escapeHTML(p.name)}" onerror="this.src='${imageFallback}'">
-    <div class="modal-copy">
-      <div class="product-brand">${escapeHTML(p.brand)}</div>
-      <h2>${escapeHTML(p.name)}</h2>
-      <div class="rating">★ ${p.rating||"4.8"} · Customer favourite</div>
-      <p>${escapeHTML(p.description||"A lovely addition to your beauty collection.")}</p>
-      <p><strong>Size:</strong> ${escapeHTML(p.size||"See product options")}</p>
-      <div class="modal-price">${money(p.price)}</div>
-      <button class="btn" onclick="addToCart('${p.id}');closePanels()">Add to bag 🛍️</button>
-    </div>`;
-  document.getElementById("overlay").classList.add("show");
-  document.getElementById("productModal").classList.add("open");
+let p=products.find(x=>x.id===id);if(!p)return;
+document.getElementById("modalContent").innerHTML=`
+<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.src='${fallback}'">
+<div class="modal-copy"><div class="product-brand">${escapeHTML(p.brand)}</div><h2>${escapeHTML(p.name)}</h2>
+<div class="rating">★ ${p.rating} · Customer favourite</div><p>${escapeHTML(p.description)}</p>
+<p><strong>Size:</strong> ${escapeHTML(p.size)}</p><div class="modal-price">${money(p.price)}</div>
+<button class="btn" onclick="addToCart('${p.id}');closePanels()">Add to bag 🛍️</button></div>`;
+document.getElementById("overlay").classList.add("show");document.getElementById("productModal").classList.add("open");
 }
 
 function checkoutWhatsApp(){
-  if(!cart.length){toast("Your bag is empty");return}
-  const lines=cart.map(item=>{
-    const p=products.find(x=>x.id===item.id);
-    return p?`${p.name} (${p.brand}) x${item.qty} — ${money(p.price*item.qty)}`:"";
-  }).filter(Boolean);
-  const total=cart.reduce((sum,item)=>{
-    const p=products.find(x=>x.id===item.id);return sum+(p?p.price*item.qty:0);
-  },0);
-  const message=`Hello Bella's Store! I'd like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\n\nPlease confirm availability and delivery details.`;
-  if(WHATSAPP_NUMBER==="2348012345678")toast("Remember to set Bella's real WhatsApp number in the code.");
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
-  saveOrderToSupabase(lines,total);
+if(!cart.length){toast("Your bag is empty");return}
+let lines=cart.map(item=>{let p=products.find(x=>x.id===item.id);return p?`${p.name} (${p.brand}) x${item.qty} — ${money(p.price*item.qty)}`:""}).filter(Boolean);
+let total=cart.reduce((sum,item)=>{let p=products.find(x=>x.id===item.id);return sum+(p?p.price*item.qty:0)},0);
+let choice=prompt("Choose who to order from:\n1. 08143095943\n2. 08082609534\n\nEnter 1 or 2:");
+if(choice!=="1"&&choice!=="2"){toast("Please choose 1 or 2");return}
+let number=WHATSAPP_NUMBERS[Number(choice)-1];
+let message=`Hello Bella's Store! I'd like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\n\nPlease confirm availability and delivery details.`;
+window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`,"_blank");
+saveOrder(lines,total);
 }
 
-async function saveOrderToSupabase(lines,total){
-  if(!supabaseClient)return;
-  try{
-    const {error}=await supabaseClient.from("orders").insert({
-      items:cart,total:total,order_text:lines.join("\n"),status:"pending"
-    });
-    if(error)console.error("Order save error:",error.message);
-  }catch(err){console.error(err)}
+async function saveOrder(lines,total){
+if(!supabaseClient)return;
+try{
+const {error}=await supabaseClient.from("orders").insert({items:cart,total,order_text:lines.join("\n"),status:"pending"});
+if(error)console.warn(error.message);
+}catch(e){console.warn(e)}
 }
 
-async function loadProductsFromSupabase(){
-  if(!supabaseClient)return;
-  try{
-    const {data,error}=await supabaseClient.from("products").select("*").eq("active",true);
-    if(error)throw error;
-    if(data&&data.length){
-      products=data.map(p=>({
-        id:p.id,name:p.name,brand:p.brand,category:p.category,
-        price:Number(p.price),size:p.size,rating:p.rating||4.8,
-        tag:p.tag,description:p.description,image:p.image_url||imageFallback
-      }));
-      renderBrands();renderProducts();renderCart();
-    }
-  }catch(err){console.warn("Using demo products:",err.message)}
+async function loadSupabaseProducts(){
+if(!supabaseClient)return;
+try{
+const {data,error}=await supabaseClient.from("products").select("*").eq("active",true);
+if(error)throw error;
+if(data&&data.length){
+products=data.map(p=>({id:p.id,name:p.name,brand:p.brand,category:p.category,price:Number(p.price),size:p.size,rating:p.rating||4.8,tag:p.tag,description:p.description,image:p.image_url||fallback}));
+renderBrands();renderProducts();renderCart();
+}
+}catch(e){console.warn("Showing demo catalogue:",e.message)}
 }
 
 document.getElementById("searchInput").addEventListener("input",renderProducts);
@@ -761,35 +521,33 @@ document.getElementById("wishlistBtn").addEventListener("click",showWishlist);
 document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("show"));
 
 document.querySelectorAll(".category").forEach(el=>el.addEventListener("click",()=>{
-  document.getElementById("categoryFilter").value=el.dataset.category;
-  renderProducts();document.getElementById("shop").scrollIntoView();
+document.getElementById("categoryFilter").value=el.dataset.category;renderProducts();document.getElementById("shop").scrollIntoView();
 }));
 
 document.getElementById("reviewForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const name=document.getElementById("reviewName").value.trim();
-  const text=document.getElementById("reviewText").value.trim();
-  const rating=Number(document.getElementById("reviewRating").value);
-  if(!name||!text)return;
-  const review=document.createElement("article");
-  review.className="review";
-  review.innerHTML=`<div class="stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div><p></p><strong></strong>`;
-  review.querySelector("p").textContent="“"+text+"”";
-  review.querySelector("strong").textContent="— "+name;
-  document.getElementById("reviewGrid").prepend(review);
-  e.target.reset();toast("Thank you for your review! ♡");
+e.preventDefault();
+let name=document.getElementById("reviewName").value.trim();
+let text=document.getElementById("reviewText").value.trim();
+let rating=Number(document.getElementById("reviewRating").value);
+if(!name||!text)return;
+let article=document.createElement("article");article.className="review";
+article.innerHTML=`<div class="stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div><p></p><strong></strong>`;
+article.querySelector("p").textContent="“"+text+"”";
+article.querySelector("strong").textContent="— "+name;
+document.getElementById("reviewGrid").prepend(article);e.target.reset();toast("Thank you for your review! ♡");
 });
 
 document.getElementById("newsletterForm").addEventListener("submit",e=>{
-  e.preventDefault();toast("Thank you for joining Bella's beauty list! 💌");e.target.reset();
+e.preventDefault();toast("Thank you for joining Bella's beauty list! 💌");e.target.reset();
 });
 
-const waLink=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Bella's Store! I'd like to make an enquiry.")}`;
-document.getElementById("floatingWhatsApp").href=waLink;
-document.getElementById("footerWhatsApp").href=waLink;
+const waText=encodeURIComponent("Hello Bella's Store! I'd like to make an enquiry.");
+document.getElementById("floatingWhatsApp").href=`https://wa.me/${WHATSAPP_NUMBERS[0]}?text=${waText}`;
+document.getElementById("footerWhatsApp1").href=`https://wa.me/${WHATSAPP_NUMBERS[0]}?text=${waText}`;
+document.getElementById("footerWhatsApp2").href=`https://wa.me/${WHATSAPP_NUMBERS[1]}?text=${waText}`;
 document.getElementById("year").textContent=new Date().getFullYear();
 
-renderBrands();renderProducts();renderCart();saveWishlist();loadProductsFromSupabase();
+renderBrands();renderProducts();renderCart();saveWishlist();loadSupabaseProducts();
 </script>
 </body>
 </html>
