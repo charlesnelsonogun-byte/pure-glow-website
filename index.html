@@ -4,550 +4,814 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bella's Store | Beauty & Fragrance</title>
-<meta name="description" content="Shop beautiful fragrances, skincare, makeup and beauty essentials at Bella's Store.">
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="theme-color" content="#100d20">
+<title>The Last Tear of the Moon | OBA Comics</title>
 
 <style>
-:root{
---pink:#f8e8ed;--rose:#b76e86;--cream:#fffaf7;
---brown:#4a343b;--muted:#88777d;--gold:#c8a56a;
---white:#fff;--shadow:0 15px 45px rgba(92,45,65,.10)
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#100d20;
+  --panel:#1b1730;
+  --gold:#e6c17a;
+  --pink:#e9a5bb;
+  --text:#f8eff4;
+  --muted:#b9aebe;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--brown);overflow-x:hidden}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-a{text-decoration:none;color:inherit}
-img{width:100%;display:block;object-fit:cover}
-.container{width:min(1180px,92%);margin:auto}
-.announcement{background:var(--brown);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:1.5px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,250,247,.95);backdrop-filter:blur(14px);border-bottom:1px solid #f1e4e8}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0}
-.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;white-space:nowrap}
-.logo span{color:var(--rose)}
-.nav-links{display:flex;gap:25px;font-size:13px}
-.nav-links a:hover{color:var(--rose)}
-.nav-actions{display:flex;gap:9px;align-items:center}
-.icon-btn{width:41px;height:41px;border-radius:50%;background:#f8edf1;color:var(--brown);font-size:18px;position:relative}
-.count{position:absolute;right:-3px;top:-4px;background:var(--rose);color:white;border-radius:50%;min-width:18px;height:18px;font-size:10px;display:grid;place-items:center}
-.menu-btn{display:none}
-.hero{min-height:550px;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(120deg,#f8e8ed,#fff7f3);overflow:hidden;position:relative}
-.hero-copy{padding:75px max(5vw,30px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--rose);font-size:11px;font-weight:700;margin-bottom:18px}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
-.hero h1{font-size:clamp(42px,5.4vw,72px);line-height:1.08;margin-bottom:22px}
-.hero h1 em{color:var(--rose);font-style:normal}
-.hero p{color:var(--muted);line-height:1.8;max-width:420px;font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:3px;background:var(--brown);color:white;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:.25s}
-.btn:hover{background:var(--rose);transform:translateY(-2px)}
-.hero .btn{margin-top:28px}
-.hero-image{min-height:450px;position:relative}
-.hero-image img{height:100%;position:absolute;inset:0}
-.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f8e8ed 0%,transparent 35%)}
-.butterfly{position:absolute;z-index:2;font-size:28px;animation:float 5s ease-in-out infinite;opacity:.75}
-.b1{top:15%;left:15%}.b2{top:68%;left:10%;animation-delay:1s}.b3{top:30%;right:8%;animation-delay:2s}
-@keyframes float{50%{transform:translateY(-18px) rotate(10deg)}}
-.section{padding:78px 0}
-.section-heading{text-align:center;margin-bottom:35px}
-.section-heading h2{font-size:clamp(30px,4vw,43px);margin-bottom:12px}
-.section-heading p{color:var(--muted);font-size:13px}
-.brand-row{display:flex;justify-content:space-around;align-items:center;gap:25px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid #f0e3e7;border-top:1px solid #f0e3e7}
-.brand-row span{font-family:'Playfair Display',serif;font-size:20px;color:#9b858c;letter-spacing:1px}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.category{position:relative;height:245px;overflow:hidden;cursor:pointer;background:#f1dfe5}
-.category img{height:100%;transition:.5s}
-.category:hover img{transform:scale(1.06)}
-.category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(30,15,20,.65))}
-.category-label{position:absolute;z-index:2;bottom:20px;left:18px;color:white}
-.category-label h3{font-size:22px;margin-bottom:5px}
-.category-label small{font-size:10px;letter-spacing:1px}
-.shop-section{background:white}
-.shop-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
-.search-box{display:flex;align-items:center;gap:10px;background:#fbf3f5;border:1px solid #f0e2e7;padding:12px 15px;flex:1;max-width:350px}
-.search-box input{border:0;outline:0;background:transparent;width:100%;font-size:13px}
-.filters{display:flex;gap:9px;flex-wrap:wrap}
-.filters select{padding:12px;border:1px solid #eadde1;background:white;color:var(--brown);font-size:12px;outline:none}
-.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px 18px}
-.product-card{min-width:0}
-.product-image{position:relative;aspect-ratio:4/4.7;overflow:hidden;background:#f6e9ed}
-.product-image img{height:100%;transition:.4s}
-.product-card:hover .product-image img{transform:scale(1.04)}
-.badge{position:absolute;top:12px;left:12px;background:white;padding:7px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
-.heart{position:absolute;top:10px;right:10px;width:35px;height:35px;border-radius:50%;background:white;color:var(--rose);font-size:18px}
-.heart.active{background:var(--rose);color:white}
-.quick-add{position:absolute;bottom:0;left:0;width:100%;padding:13px;background:rgba(74,52,59,.93);color:white;font-size:11px;letter-spacing:1px;transform:translateY(100%);transition:.25s}
-.product-card:hover .quick-add{transform:translateY(0)}
-.product-info{padding:14px 2px}
-.product-brand{font-size:10px;color:var(--rose);letter-spacing:1.3px;text-transform:uppercase}
-.product-info h3{font-size:17px;margin:6px 0}
-.product-info p{font-size:12px;color:var(--muted);margin-bottom:10px}
-.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.price{font-weight:700;font-size:14px}
-.rating{font-size:11px;color:#b68c45}
-.no-results{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted)}
-.feature{display:grid;grid-template-columns:1fr 1fr;background:#f5e6eb;align-items:center}
-.feature img{height:450px}
-.feature-copy{padding:45px 9%}
-.feature-copy h2{font-size:clamp(32px,4vw,48px);line-height:1.15;margin-bottom:18px}
-.feature-copy p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:25px}
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px 0}
-.perk{text-align:center;padding:24px 12px;background:white}
-.perk span{font-size:25px}
-.perk h3{font-size:17px;margin:10px 0}
-.perk p{font-size:11px;color:var(--muted);line-height:1.6}
-.review-section{background:#fbf1f4}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.review{background:white;padding:25px;border:1px solid #f1e2e7}
-.review .stars{color:#c49a4d;letter-spacing:2px;margin-bottom:12px}
-.review p{font-size:13px;line-height:1.8;color:var(--muted)}
-.review strong{display:block;margin-top:17px;font-size:12px}
-.review-form{max-width:600px;margin:35px auto 0;background:white;padding:25px;display:grid;gap:12px}
-.review-form input,.review-form textarea,.review-form select{width:100%;padding:13px;border:1px solid #eadde1;outline:none}
-.review-form textarea{min-height:90px;resize:vertical}
-.review-form button{justify-self:start}
-.newsletter{padding:70px 20px;text-align:center;background:linear-gradient(120deg,#f1dce4,#fff5f1)}
-.newsletter h2{font-size:38px;margin-bottom:12px}
-.newsletter p{color:var(--muted);font-size:13px;margin-bottom:25px}
-.newsletter form{display:flex;max-width:460px;margin:auto}
-.newsletter input{flex:1;min-width:0;padding:15px;border:0;outline:0}
-.newsletter button{padding:0 20px;background:var(--brown);color:white}
-footer{background:var(--brown);color:white;padding:50px 0 25px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
-footer .logo{margin-bottom:15px}
-footer p{color:#d8c5cc;font-size:12px;line-height:1.8;max-width:320px}
-footer h4{font-size:12px;letter-spacing:1px;margin-bottom:17px}
-footer a{display:block;color:#d8c5cc;font-size:12px;margin:12px 0}
-.footer-bottom{border-top:1px solid #735c65;margin-top:35px;padding-top:20px;text-align:center;font-size:11px;color:#d8c5cc}
-.overlay{position:fixed;inset:0;background:rgba(35,20,28,.45);z-index:100;opacity:0;visibility:hidden;transition:.25s}
-.overlay.show{opacity:1;visibility:visible}
-.drawer{position:fixed;z-index:101;right:0;top:0;height:100%;width:min(430px,100%);background:var(--cream);transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
-.drawer.open{transform:translateX(0)}
-.drawer-head{padding:24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.drawer-head h2{font-size:26px}
-.close-btn{background:none;font-size:25px;color:var(--brown)}
-.cart-items{padding:20px;overflow:auto;flex:1}
-.cart-item{display:grid;grid-template-columns:75px 1fr auto;gap:13px;margin-bottom:20px}
-.cart-item img{height:85px}
-.cart-item h4{font-size:13px;margin:4px 0}
-.cart-item small{color:var(--muted);font-size:11px}
-.qty{display:flex;align-items:center;gap:10px;margin-top:10px}
-.qty button{width:25px;height:25px;background:#f2e3e8}
-.remove{background:none;color:var(--rose);font-size:11px;margin-top:8px}
-.cart-footer{padding:22px;border-top:1px solid #eee}
-.cart-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:17px}
-.cart-footer .btn{width:100%}
-.cart-empty{text-align:center;padding:60px 20px;color:var(--muted)}
-.modal{position:fixed;z-index:102;left:50%;top:50%;transform:translate(-50%,-45%);opacity:0;visibility:hidden;width:min(800px,92%);max-height:90vh;overflow:auto;background:var(--cream);transition:.25s}
-.modal.open{transform:translate(-50%,-50%);opacity:1;visibility:visible}
-.modal-content{display:grid;grid-template-columns:1fr 1fr}
-.modal-content img{height:100%;min-height:350px}
-.modal-copy{padding:35px}
-.modal-copy h2{font-size:31px;margin:10px 0}
-.modal-copy p{font-size:13px;color:var(--muted);line-height:1.8;margin:15px 0}
-.modal-price{font-size:22px;font-weight:700;margin:20px 0}
-.modal-copy .btn{margin-top:15px}
-.modal-close{position:absolute;right:15px;top:12px;z-index:2;background:white;width:35px;height:35px;border-radius:50%;font-size:20px}
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--brown);color:white;padding:14px 22px;font-size:12px;z-index:200;opacity:0;transition:.25s;pointer-events:none}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.whatsapp{position:fixed;right:20px;bottom:20px;z-index:40;background:#25d366;color:white;width:55px;height:55px;display:grid;place-items:center;border-radius:50%;font-size:25px;box-shadow:var(--shadow)}
-@media(max-width:900px){
-.category-grid{grid-template-columns:repeat(2,1fr)}
-.product-grid{grid-template-columns:repeat(2,1fr)}
-.hero{min-height:460px}
-.hero-copy{padding:50px 6%}
-.feature img{height:370px}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
 }
-@media(max-width:650px){
-.nav{padding:13px 0}.logo{font-size:22px}
-.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--cream);padding:20px;flex-direction:column;border-bottom:1px solid #eee}
-.nav-links.show{display:flex}.menu-btn{display:block}
-.hero{grid-template-columns:1fr}
-.hero-copy{padding:50px 7% 30px}
-.hero-image{height:270px;min-height:270px}
-.hero-image:after{background:linear-gradient(180deg,#f8e8ed,transparent 30%)}
-.section{padding:55px 0}
-.category{height:185px}
-.category-label h3{font-size:19px}
-.shop-tools{align-items:stretch}
-.search-box{max-width:none}
-.filters select{flex:1;min-width:0}
-.product-grid{gap:20px 12px}
-.product-info h3{font-size:15px}
-.quick-add{transform:translateY(0);font-size:10px}
-.feature{grid-template-columns:1fr}
-.feature img{height:280px}
-.feature-copy{padding:38px 7%}
-.perks{grid-template-columns:1fr}
-.review-grid{grid-template-columns:1fr}
-.footer-grid{grid-template-columns:1fr 1fr}
-.footer-grid>div:first-child{grid-column:1/-1}
-.modal-content{grid-template-columns:1fr}
-.modal-content img{height:240px;min-height:240px}
-.modal-copy{padding:25px}
-.newsletter h2{font-size:30px}
+
+button {font:inherit;cursor:pointer}
+
+nav {
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ffffff15;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#100d20ed;
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  font-family:'Cinzel',serif;
+  color:var(--gold);
+  letter-spacing:3px;
+  font-weight:800;
+}
+
+nav a {
+  color:var(--text);
+  text-decoration:none;
+  margin-left:18px;
+  font-size:13px;
+}
+
+.hero {
+  min-height:620px;
+  padding:80px 7%;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+  radial-gradient(circle at 75% 35%,#74436d 0%,transparent 28%),
+  linear-gradient(120deg,#100d20,#29192f 55%,#090b18);
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  border-radius:50%;
+  right:12%;top:90px;
+  background:#f1d5c5;
+  box-shadow:0 0 100px #e6a6bc88;
+  opacity:.85;
+}
+
+.hero-content {position:relative;z-index:2;max-width:650px}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:11px;
+  font-weight:700;
+}
+
+h1,h2,h3,.serif {
+  font-family:'Cinzel',serif;
+}
+
+.hero h1 {
+  font-size:clamp(42px,7vw,78px);
+  line-height:1.12;
+  margin:20px 0;
+  max-width:650px;
+}
+
+.hero h1 span {color:var(--gold)}
+
+.hero p {
+  max-width:500px;
+  color:#e0d2df;
+  margin-bottom:30px;
+}
+
+.btn {
+  border:0;
+  border-radius:5px;
+  padding:14px 25px;
+  background:var(--gold);
+  color:#171020;
+  font-weight:800;
+  transition:.2s;
+}
+
+.btn:hover {transform:translateY(-3px);filter:brightness(1.1)}
+
+.btn.secondary {
+  background:transparent;
+  border:1px solid #e6c17a;
+  color:var(--gold);
+  margin-left:8px;
+}
+
+section {padding:75px 7%}
+
+.section-title {
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.sub {
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+.story-card {
+  background:linear-gradient(135deg,#302039,#171428);
+  border:1px solid #ffffff17;
+  border-radius:12px;
+  padding:25px;
+  margin:30px 0;
+}
+
+.story-card h3 {color:var(--gold);margin-bottom:12px}
+
+.characters {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.character {
+  background:var(--panel);
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid #ffffff12;
+}
+
+.character-art {
+  height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+  background:radial-gradient(circle,#63405c,#171426 70%);
+}
+
+.character-info {padding:20px}
+.character-info h3 {color:var(--gold);margin-bottom:8px}
+.character-info p {font-size:13px;color:var(--muted)}
+
+.chapter-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.chapter {
+  padding:22px;
+  background:var(--panel);
+  border:1px solid #ffffff16;
+  border-radius:9px;
+  text-align:left;
+  color:white;
+  transition:.2s;
+}
+
+.chapter:hover {border-color:var(--gold);transform:translateY(-3px)}
+.chapter strong {display:block;color:var(--gold);font-family:'Cinzel',serif}
+.chapter span {font-size:13px;color:var(--muted)}
+
+.reader {
+  display:none;
+  padding:45px 5%;
+  max-width:1000px;
+  margin:auto;
+}
+
+.reader.active {display:block}
+
+.reader-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.reader-top h2 {color:var(--gold);font-size:20px}
+
+.progress {
+  height:4px;
+  background:#ffffff18;
+  margin:20px 0;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress div {
+  height:100%;
+  background:var(--gold);
+  width:0;
+  transition:.3s;
+}
+
+.comic-panel {
+  background:#191528;
+  border:1px solid #ffffff20;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 20px 60px #0006;
+}
+
+.scene {
+  width:100%;
+  aspect-ratio:16/9;
+  background:linear-gradient(140deg,#372443,#101426);
+  overflow:hidden;
+}
+
+.scene svg {width:100%;height:100%;display:block}
+
+.caption {
+  padding:28px;
+  min-height:180px;
+}
+
+.caption .label {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.caption h3 {font-size:23px;margin-bottom:12px}
+
+.caption p {
+  color:#e4d8e4;
+  font-size:16px;
+  white-space:pre-line;
+}
+
+.controls {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:20px;
+}
+
+.controls button {flex:1}
+
+.panel-count {color:var(--muted);font-size:12px}
+
+.quote {
+  text-align:center;
+  padding:80px 8%;
+  background:linear-gradient(120deg,#28172d,#171329);
+}
+
+.quote h2 {
+  color:var(--pink);
+  font-size:clamp(24px,4vw,40px);
+  max-width:800px;
+  margin:auto;
+  line-height:1.5;
+}
+
+.quote p {color:var(--gold);margin-top:20px}
+
+footer {
+  text-align:center;
+  padding:40px 20px;
+  color:var(--muted);
+  border-top:1px solid #ffffff12;
+  font-size:12px;
+}
+
+.hidden {display:none!important}
+
+@media(max-width:650px) {
+  nav {padding:15px 5%}
+  nav a {margin-left:8px;font-size:11px}
+  .hero {min-height:570px;padding:65px 7%}
+  .hero:before {right:-80px;top:40px;width:200px;height:200px}
+  .characters,.chapter-list {grid-template-columns:1fr}
+  section {padding:55px 6%}
+  .caption {padding:20px}
+  .caption h3 {font-size:19px}
+  .caption p {font-size:14px}
+  .scene {aspect-ratio:4/3}
+  .btn.secondary {margin:10px 0 0}
 }
 </style>
 </head>
 
 <body>
-<div class="announcement">A LITTLE LUXURY, EVERY DAY ✨ · BEAUTY & FRAGRANCE</div>
 
-<header>
-<div class="container nav">
-<a class="logo" href="#">Bella's <span>Store</span> 🦋</a>
-<nav class="nav-links" id="navLinks">
-<a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+<nav>
+  <div class="logo">✦ OBA COMICS</div>
+  <div>
+    <a href="#story">STORY</a>
+    <a href="#characters">CHARACTERS</a>
+    <a href="#chapters">CHAPTERS</a>
+  </div>
 </nav>
-<div class="nav-actions">
-<button class="icon-btn" id="wishlistBtn">♡<span class="count" id="wishCount">0</span></button>
-<button class="icon-btn" id="cartBtn">🛍️<span class="count" id="cartCount">0</span></button>
-<button class="icon-btn menu-btn" id="menuBtn">☰</button>
-</div>
-</div>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">AN ORIGINAL FANTASY ROMANCE</div>
+    <h1>THE LAST TEAR <span>OF THE MOON</span></h1>
+    <p>
+      A princess. A forgotten curse. A love that heaven itself
+      tried to destroy. Some promises are stronger than death.
+    </p>
+    <button class="btn" onclick="startReading()">READ THE STORY ✦</button>
+    <button class="btn secondary" onclick="document.querySelector('#chapters').scrollIntoView({behavior:'smooth'})">EXPLORE CHAPTERS</button>
+  </div>
 </header>
 
-<section class="hero" id="home">
-<div class="hero-copy">
-<div class="eyebrow">Your beauty, your signature</div>
-<h1>Find your<br><em>beautiful</em> moment.</h1>
-<p>Discover fragrances that stay with you, skincare that feels like self-care, and little luxuries made for every day.</p>
-<a href="#shop" class="btn">Explore the collection ↗</a>
-</div>
-<div class="hero-image">
-<img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=85" alt="Perfume">
-<span class="butterfly b1">🦋</span><span class="butterfly b2">🦋</span><span class="butterfly b3">🦋</span>
-</div>
+<section id="story">
+  <div class="eyebrow">THE LEGEND BEGINS</div>
+  <h2 class="section-title">A Love Written in Starlight</h2>
+  <p class="sub">An unforgettable journey through love, sacrifice and destiny.</p>
+
+  <div class="story-card">
+    <h3>THE PROPHECY</h3>
+    <p>
+      Long ago, the Moon Goddess blessed the kingdom of Aurel with
+      eternal peace. But a queen betrayed the heavens, and the goddess
+      placed a terrible curse upon the royal bloodline.
+      Every generation, the princess would fall in love with someone
+      whose death was written in the stars.
+    </p>
+    <br>
+    <p>
+      Princess Elara was never supposed to meet a boy named Kael.
+      But fate has a strange way of introducing the people who will
+      change everything.
+    </p>
+  </div>
 </section>
 
-<section class="container">
-<div class="brand-row"><span>DIOR</span><span>CHANEL</span><span>YSL</span><span>GUCCI</span><span>VERSACE</span></div>
+<section id="characters">
+  <div class="eyebrow">MEET THE SOULS</div>
+  <h2 class="section-title">Our Characters</h2>
+  <p class="sub">Every heart carries a secret.</p>
+
+  <div class="characters">
+    <div class="character">
+      <div class="character-art">👸🏽</div>
+      <div class="character-info">
+        <h3>Princess Elara</h3>
+        <p>
+          The beautiful but lonely princess of Aurel.
+          Kind, brave and stubborn. She has spent her whole life
+          being told whom to become, until she discovers whom to love.
+        </p>
+      </div>
+    </div>
+
+    <div class="character">
+      <div class="character-art">🤴🏽</div>
+      <div class="character-info">
+        <h3>Kael</h3>
+        <p>
+          A mysterious village boy with a forgotten royal past.
+          Funny, protective and fearless. He would rather lose
+          the world than lose the person he loves.
+        </p>
+      </div>
+    </div>
+
+    <div class="character">
+      <div class="character-art">🧙🏽‍♀️</div>
+      <div class="character-info">
+        <h3>Seraphine</h3>
+        <p>
+          The royal keeper of ancient secrets.
+          She knows the truth behind the curse but has
+          hidden it for longer than anyone can remember.
+        </p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section container" id="categories">
-<div class="section-heading"><div class="eyebrow">Shop by mood</div><h2>Your next favourite is here</h2><p>Little things that make you feel lovely.</p></div>
-<div class="category-grid">
-<div class="category" data-category="Perfume"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80" alt="Perfumes"><div class="category-label"><h3>Perfumes</h3><small>Find your signature scent ↗</small></div></div>
-<div class="category" data-category="Skincare"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80" alt="Skincare"><div class="category-label"><h3>Skincare</h3><small>Glow from within ↗</small></div></div>
-<div class="category" data-category="Body Care"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80" alt="Body care"><div class="category-label"><h3>Body Care</h3><small>Everyday indulgence ↗</small></div></div>
-<div class="category" data-category="Makeup"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80" alt="Makeup"><div class="category-label"><h3>Makeup</h3><small>Your beauty finds ↗</small></div></div>
-</div>
+<section id="chapters">
+  <div class="eyebrow">THE COMPLETE FIRST TALE</div>
+  <h2 class="section-title">Choose Your Chapter</h2>
+  <p class="sub">Read slowly. Some words deserve to be felt.</p>
+
+  <div class="chapter-list" id="chapterList"></div>
 </section>
 
-<section class="section shop-section" id="shop">
-<div class="container">
-<div class="section-heading"><div class="eyebrow">The Bella edit</div><h2>Shop the collection</h2><p>Beautiful finds from brands you love.</p></div>
-<div class="shop-tools">
-<label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search products or brands..."></label>
-<div class="filters">
-<select id="categoryFilter">
-<option value="all">All categories</option><option>Perfume</option><option>Skincare</option><option>Body Care</option><option>Makeup</option><option>Lip Care</option><option>Haircare</option>
-</select>
-<select id="brandFilter"><option value="all">All brands</option></select>
-<select id="sortFilter"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
-</div>
-</div>
-<div class="product-grid" id="productGrid"></div>
-</div>
-</section>
+<div class="reader" id="reader">
+  <div class="reader-top">
+    <h2 id="readerTitle">Chapter One</h2>
+    <button class="btn secondary" onclick="closeReader()">✕ CLOSE</button>
+  </div>
 
-<section class="feature">
-<img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1000&q=85" alt="Skincare">
-<div class="feature-copy"><div class="eyebrow">Your daily ritual</div><h2>Make self-care<br>your favourite habit.</h2><p>From a fresh morning routine to a relaxing night ritual, discover skincare and body care for your everyday routine.</p><a href="#shop" class="btn">Shop beauty essentials</a></div>
-</section>
+  <div class="progress"><div id="progressBar"></div></div>
 
-<section class="container">
-<div class="perks">
-<div class="perk"><span>🎁</span><h3>Beautifully picked</h3><p>Beauty finds from brands you love.</p></div>
-<div class="perk"><span>💌</span><h3>Personal service</h3><p>Need help choosing? Message Bella.</p></div>
-<div class="perk"><span>✨</span><h3>Feel-good beauty</h3><p>Little luxuries for everyday life.</p></div>
-</div>
-</section>
+  <div class="comic-panel">
+    <div class="scene" id="scene"></div>
+    <div class="caption">
+      <div class="label" id="panelLabel">THE BEGINNING</div>
+      <h3 id="panelTitle"></h3>
+      <p id="panelText"></p>
+    </div>
+  </div>
 
-<section class="section review-section" id="reviews">
-<div class="container">
-<div class="section-heading"><div class="eyebrow">Love notes</div><h2>What customers say</h2><p>Share your Bella's Store experience.</p></div>
-<div class="review-grid" id="reviewGrid">
-<article class="review"><div class="stars">★★★★★</div><p>“My perfume smells amazing and the whole experience was lovely.”</p><strong>— Bella's customer</strong></article>
-<article class="review"><div class="stars">★★★★★</div><p>“I found my skincare favourites in one place. Lovely service.”</p><strong>— Bella's customer</strong></article>
-<article class="review"><div class="stars">★★★★★</div><p>“Such a beautiful collection. I love shopping here.”</p><strong>— Bella's customer</strong></article>
+  <div class="controls">
+    <button class="btn secondary" onclick="previousPanel()">← PREVIOUS</button>
+    <div class="panel-count" id="panelCount"></div>
+    <button class="btn" onclick="nextPanel()">NEXT →</button>
+  </div>
 </div>
-<form class="review-form" id="reviewForm">
-<h3>Leave a little love ♡</h3>
-<input id="reviewName" required maxlength="40" placeholder="Your name">
-<select id="reviewRating"><option value="5">★★★★★ — 5 stars</option><option value="4">★★★★ — 4 stars</option><option value="3">★★★ — 3 stars</option><option value="2">★★ — 2 stars</option><option value="1">★ — 1 star</option></select>
-<textarea id="reviewText" required maxlength="400" placeholder="Share your experience..."></textarea>
-<button class="btn" type="submit">Submit review</button>
-</form>
-</div>
-</section>
 
-<section class="newsletter">
-<div class="eyebrow">A note from Bella</div><h2>Stay in the beauty loop</h2><p>New arrivals, lovely finds and little treats.</p>
-<form id="newsletterForm"><input type="email" id="newsletterEmail" required placeholder="Your email address"><button type="submit">Join ♡</button></form>
-</section>
+<div class="quote">
+  <h2>
+    "If the heavens demand your life as the price
+    of my happiness, then let the heavens learn
+    what it means to lose."
+  </h2>
+  <p>— Princess Elara</p>
+</div>
 
-<footer id="contact">
-<div class="container">
-<div class="footer-grid">
-<div><a class="logo" href="#">Bella's <span>Store</span> 🦋</a><p>Your destination for beautiful fragrances, skincare, makeup and everyday beauty essentials.</p></div>
-<div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#categories">Categories</a><a href="#reviews">Reviews</a></div>
-<div><h4>CONTACT BELLA</h4><a href="#" id="footerWhatsApp1">WhatsApp: 08143095943</a><a href="#" id="footerWhatsApp2">WhatsApp: 08082609534</a><a href="mailto:hello@bellasstore.com">Email us</a></div>
-</div>
-<div class="footer-bottom">© <span id="year"></span> Bella's Store. All rights reserved.</div>
-</div>
+<footer>
+  <div class="logo">✦ OBA COMICS</div>
+  <p>THE LAST TEAR OF THE MOON</p>
+  <p>Original fantasy romance • A story of love beyond destiny.</p>
+  <p style="margin-top:15px">Created with imagination. Made to touch hearts. ❤️</p>
 </footer>
 
-<a class="whatsapp" id="floatingWhatsApp" href="#" aria-label="WhatsApp Bella">☏</a>
-<div class="overlay" id="overlay"></div>
-
-<aside class="drawer" id="cartDrawer">
-<div class="drawer-head"><h2>Your bag 🛍️</h2><button class="close-btn" id="closeCart">×</button></div>
-<div class="cart-items" id="cartItems"></div>
-<div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cartTotal">₦0</span></div><button class="btn" id="checkoutBtn">Checkout on WhatsApp ↗</button></div>
-</aside>
-
-<div class="modal" id="productModal"><button class="modal-close" id="closeModal">×</button><div class="modal-content" id="modalContent"></div></div>
-<div class="toast" id="toast"></div>
-
 <script>
-/* BELLA'S STORE SETTINGS */
-const WHATSAPP_NUMBERS=["2348143095943","2348082609534"];
 
-/* OPTIONAL SUPABASE CONNECTION */
-const SUPABASE_URL="";
-const SUPABASE_ANON_KEY="";
+const chapters = [
 
-const money=n=>"₦"+Number(n).toLocaleString("en-NG");
-const fallback="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80";
+{
+title:"CHAPTER ONE — THE GIRL BEHIND THE CROWN",
+subtitle:"A meeting written in the stars.",
+panels:[
+{
+title:"A Kingdom Without Laughter",
+type:"castle",
+text:"Once upon a time, beyond seven mountains and a river that reflected the stars, stood the kingdom of Aurel.\n\nIts towers were made of white stone. Its gardens bloomed throughout the year. Its people lived beneath the protection of a beautiful moon.\n\nBut inside the palace, Princess Elara was slowly forgetting how to smile."
+},
+{
+title:"The Princess's Secret",
+type:"princess",
+text:"\"Your Highness, the prince from the northern kingdom arrives tomorrow,\" her attendant announced.\n\nElara stared through the window.\n\n\"Another prince? Another smile I must pretend to enjoy?\"\n\n\"It is your duty.\"\n\nElara turned.\n\n\"Then perhaps my duty is the only thing in this palace that has ever loved me.\""
+},
+{
+title:"The Forbidden Garden",
+type:"garden",
+text:"That night, Elara escaped through a little wooden door and entered the forbidden garden.\n\nShe removed her crown and placed it beside an old fountain.\n\nFor the first time that day, she breathed.\n\n\"If I could be anyone,\" she whispered, \"I would simply be a girl.\""
+},
+{
+title:"The Stranger",
+type:"boy",
+text:"A voice came from behind a tree.\n\n\"Then stop acting like a princess.\"\n\nElara spun around.\n\nA young man stood holding a basket of apples.\n\n\"Who are you?\" she demanded.\n\n\"Someone who was enjoying a very peaceful evening before a woman started arguing with a fountain.\""
+},
+{
+title:"An Unusual Introduction",
+type:"garden",
+text:"Elara tried not to laugh. She failed.\n\nThe stranger bowed dramatically.\n\n\"Kael. Professional apple thief. Occasional troublemaker.\"\n\n\"Princess Elara. Professional prisoner. Occasional runaway.\"\n\nKael smiled.\n\n\"Then perhaps we have something in common.\""
+},
+{
+title:"A Promise Beneath the Moon",
+type:"moon",
+text:"They sat beside the fountain until the moon rose above the trees.\n\n\"Do you ever wish you could disappear?\" Elara asked.\n\nKael looked at the sky.\n\n\"No. I wish I could stay somewhere long enough to matter.\"\n\nElara looked at him.\n\nShe did not yet know that those words would one day break her heart."
+}
+]
+},
 
-const products=[
-["p1","Miss Dior Blooming Bouquet","Dior","Perfume",85000,"100ml",4.9,"Bestseller","A delicate floral fragrance.","https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"],
-["p2","Chanel No. 5","Chanel","Perfume",120000,"100ml",4.8,"Iconic","A timeless sophisticated fragrance.",fallback],
-["p3","Libre Eau de Parfum","YSL","Perfume",95000,"90ml",4.9,"Popular","A bold modern floral fragrance.",fallback],
-["p4","Bright Crystal","Versace","Perfume",78000,"90ml",4.7,"Fresh","A fresh fruity feminine fragrance.",fallback],
-["p5","Good Girl","Carolina Herrera","Perfume",115000,"80ml",4.8,"Luxury","A warm alluring fragrance.",fallback],
-["p6","Black Opium","YSL","Perfume",110000,"90ml",4.8,"Evening","A rich sweet evening scent.",fallback],
-["p7","Sauvage EDT","Dior","Perfume",105000,"100ml",4.8,"Men","A fresh bold masculine fragrance.",fallback],
-["p8","Bleu de Chanel","Chanel","Perfume",135000,"100ml",4.9,"Men","A refined woody fragrance.",fallback],
-["p9","Aventus","Creed","Perfume",350000,"100ml",4.9,"Premium","A premium fruity woody fragrance.",fallback],
-["p10","Baccarat Rouge 540","MFK","Perfume",420000,"70ml",4.9,"Luxury","A distinctive amber floral scent.",fallback],
+{
+title:"CHAPTER TWO — THE BOY WHO STOLE HER HEART",
+subtitle:"Sometimes home is a person.",
+panels:[
+{
+title:"The Second Meeting",
+type:"garden",
+text:"Elara returned to the garden the following night.\n\nKael was already there.\n\n\"You came back,\" he said.\n\n\"I came to make sure you didn't steal all the apples.\"\n\n\"Of course. And I came to make sure the fountain was safe from your complaints.\""
+},
+{
+title:"A Thousand Little Things",
+type:"boy",
+text:"Days became weeks.\n\nKael showed her how to climb trees. Elara taught him the names of the stars. He told terrible jokes. She laughed at every single one.\n\nHe never called her Your Highness.\n\nHe called her Elara.\n\nAnd somehow, that became her favourite sound."
+},
+{
+title:"The First Dance",
+type:"dance",
+text:"During the kingdom's moon festival, Kael appeared in the garden wearing an old borrowed coat.\n\n\"May I have this dance?\"\n\nElara smiled.\n\n\"You don't know how to dance.\"\n\n\"I don't know how to be a prince either. We can embarrass ourselves together.\""
+},
+{
+title:"The Almost Kiss",
+type:"moon",
+text:"Under thousands of floating lanterns, their hands touched.\n\nElara whispered, \"What happens when this ends?\"\n\nKael moved closer.\n\n\"Then I will find another reason to see you tomorrow.\"\n\nTheir faces drew close.\n\nBut a bell rang from the palace."
+},
+{
+title:"The Warning",
+type:"woman",
+text:"Inside the palace, Seraphine watched the princess return.\n\nHer eyes filled with fear.\n\n\"You have met him,\" she whispered.\n\nElara froze.\n\n\"Who?\"\n\nSeraphine closed the ancient book in her hands.\n\n\"The boy whose heart the moon has already claimed.\""
+},
+{
+title:"The First Tear",
+type:"moon",
+text:"That night, a single silver tear fell from the moon.\n\nAcross the kingdom, every candle went out.\n\nSeraphine fell to her knees.\n\n\"It has begun again.\"\n\nAnd in the garden, Kael felt a burning mark appear over his heart."
+}
+]
+},
 
-["p11","Niacinamide 10% + Zinc","The Ordinary","Skincare",18000,"30ml",4.8,"Popular","A lightweight niacinamide serum.",fallback],
-["p12","Hyaluronic Acid + B5","The Ordinary","Skincare",20000,"30ml",4.8,"Hydration","A hydrating serum.",fallback],
-["p13","Glycolic Acid Toner","The Ordinary","Skincare",18000,"100ml",4.7,"Toner","An exfoliating toner. Use as directed.",fallback],
-["p14","Hydrating Cleanser","CeraVe","Skincare",24000,"236ml",4.8,"Gentle","A gentle cleanser for normal to dry skin.",fallback],
-["p15","Foaming Cleanser","CeraVe","Skincare",25000,"236ml",4.8,"Cleanser","A foaming facial cleanser.",fallback],
-["p16","Moisturising Cream","CeraVe","Skincare",30000,"340g",4.8,"Moisturiser","A moisturising cream for face and body.",fallback],
-["p17","Snail 96 Essence","COSRX","Skincare",34000,"100ml",4.8,"K-Beauty","A hydrating essence.",fallback],
-["p18","Low pH Cleanser","COSRX","Skincare",17500,"150ml",4.7,"K-Beauty","A gentle daily gel cleanser.",fallback],
-["p19","Cicaplast Baume B5+","La Roche-Posay","Skincare",30000,"40ml",4.9,"Skin care","A soothing balm for skin comfort.",fallback],
-["p20","Anthelios SPF 50+","La Roche-Posay","Skincare",35000,"50ml",4.8,"Sun care","Daily sun protection. Apply as directed.",fallback],
-["p21","Hydro Boost Water Gel","Neutrogena","Skincare",27000,"50ml",4.7,"Hydration","A lightweight hydrating gel moisturiser.",fallback],
-["p22","Dynasty Cream","Beauty of Joseon","Skincare",24000,"50ml",4.8,"K-Beauty","A nourishing daily moisturising cream.",fallback],
-["p23","Heartleaf Toner","Anua","Skincare",22500,"250ml",4.7,"K-Beauty","A soothing daily toner.",fallback],
-["p24","Centella Ampoule","SKIN1004","Skincare",21000,"55ml",4.8,"K-Beauty","A lightweight centella ampoule.",fallback],
-["p25","Micellar Cleansing Water","Bioderma","Skincare",24000,"250ml",4.7,"Cleanser","A micellar cleanser for makeup removal.",fallback],
+{
+title:"CHAPTER THREE — THE CURSE OF THE MOON",
+subtitle:"The truth can hurt more than a blade.",
+panels:[
+{
+title:"The Mark",
+type:"boy",
+text:"Kael discovered a silver symbol glowing beneath his shirt.\n\nAn old woman at the village gate saw it and dropped her basket.\n\n\"Child... where did you get that?\"\n\n\"I don't know.\"\n\nShe began to cry.\n\n\"Then the princess has already found you.\""
+},
+{
+title:"The Ancient Truth",
+type:"woman",
+text:"Seraphine finally told Elara the story.\n\nLong ago, Queen Amara had asked the Moon Goddess to bring her dead lover back.\n\nThe goddess refused. In anger, Amara stole a fragment of moonlight.\n\nThe curse was born from that betrayal.\n\nEvery royal daughter would love a soul destined to die."
+},
+{
+title:"A Love Forbidden",
+type:"princess",
+text:"\"Tell me how to break it,\" Elara demanded.\n\nSeraphine looked away.\n\n\"There is no way.\"\n\n\"Then make one.\"\n\n\"Your Highness, the person you love will die before the final moonrise.\"\n\nElara's voice broke.\n\n\"Then I will fight the moon itself.\""
+},
+{
+title:"The Confession",
+type:"garden",
+text:"Elara found Kael beside the fountain.\n\nShe told him everything.\n\nFor a long moment, he said nothing.\n\nThen he took her hand.\n\n\"I don't know how much time I have. But I know what I want to do with it.\"\n\n\"What?\"\n\n\"Love you. Even if the stars are watching.\""
+},
+{
+title:"The Line That Broke Her",
+type:"moon",
+text:"Elara began to cry.\n\nKael gently wiped her tears.\n\n\"Please don't cry for the days I might lose. Give me the days I still have.\"\n\nShe held him tightly.\n\n\"I have spent my whole life waiting for freedom. And now that I have found it, the universe wants to take it away.\""
+},
+{
+title:"The Betrayal",
+type:"castle",
+text:"At midnight, palace guards surrounded the garden.\n\nSeraphine stood among them.\n\n\"Forgive me, Princess,\" she whispered.\n\nElara stepped in front of Kael.\n\n\"You knew! You knew all along!\"\n\nSeraphine's eyes filled with tears.\n\n\"I know something worse than the curse.\"\n\nShe looked at Kael.\n\n\"He is not the victim of the curse. He is the key to ending it.\""
+}
+]
+},
 
-["p26","Shea Body Butter","Body Care","Body Care",15000,"200ml",4.6,"Soft skin","A rich body butter.",fallback],
-["p27","Body Lotion","Nivea","Body Care",8500,"400ml",4.6,"Everyday","A daily body moisturiser.",fallback],
-["p28","Cocoa Glow Lotion","Vaseline","Body Care",9000,"400ml",4.7,"Glow","A cocoa-scented body moisturiser.",fallback],
-["p29","Beauty Bar","Dove","Body Care",3500,"Pack",4.6,"Daily care","A gentle cleansing beauty bar.",fallback],
-["p30","Shower Gel","Nivea","Body Care",6800,"500ml",4.6,"Bath","A refreshing shower gel.",fallback],
-["p31","Body Mist","Victoria's Secret","Body Care",18000,"250ml",4.7,"Fragrance","A fragrant everyday body mist.",fallback],
-["p32","Roll-On Deodorant","Nivea","Body Care",4000,"50ml",4.5,"Daily care","An everyday deodorant.",fallback],
+{
+title:"CHAPTER FOUR — THE LAST TEAR",
+subtitle:"The greatest sacrifice is not always death.",
+panels:[
+{
+title:"The Forgotten Bloodline",
+type:"castle",
+text:"Seraphine revealed the final secret.\n\nKael was descended from Queen Amara's lost son. His blood carried the stolen moonlight.\n\nThe curse could only be broken if he returned the fragment to the Moon Temple.\n\nBut the ritual demanded a life.\n\nKael's life."
+},
+{
+title:"The Choice",
+type:"boy",
+text:"Kael listened quietly.\n\nThen he stood.\n\n\"Where is the temple?\"\n\nElara grabbed his arm.\n\n\"No.\"\n\n\"Elara...\"\n\n\"I said NO! I will not watch you walk into your own death!\"\n\nHe touched her cheek.\n\n\"I would rather have loved you for one day than live a thousand years without ever knowing you.\""
+},
+{
+title:"The Journey",
+type:"garden",
+text:"They travelled beyond the kingdom, across frozen rivers and through forests that whispered their names.\n\nFor three days, they laughed, argued and held each other close.\n\nOn the fourth night, Elara fell asleep against Kael's shoulder.\n\nHe watched her for hours.\n\nHe was memorising the face he feared he would never see again."
+},
+{
+title:"The Moon Temple",
+type:"moon",
+text:"At the edge of the world stood the Moon Temple.\n\nIts doors opened as Kael approached.\n\nA voice filled the sky.\n\n\"Descendant of Amara, return what was stolen.\"\n\nElara stepped forward.\n\n\"And if we refuse?\"\n\nThe moon answered.\n\n\"Then your kingdom will fall, and the curse will continue.\""
+},
+{
+title:"The Final Kiss",
+type:"dance",
+text:"Kael turned to Elara.\n\n\"Remember our first dance?\"\n\nShe nodded through her tears.\n\n\"You stepped on my foot.\"\n\nHe laughed.\n\n\"I was nervous.\"\n\n\"You were terrible.\"\n\nHe kissed her forehead.\n\n\"If there is another life, find me earlier. I want more time.\""
+},
+{
+title:"The Sacrifice",
+type:"moon",
+text:"Kael entered the temple.\n\nThe silver mark on his chest began to shine.\n\nElara screamed his name as the doors started closing.\n\n\"KAEL!\"\n\nHe looked back one last time.\n\n\"You taught me that I could belong somewhere. Thank you for giving me a home.\"\n\nThe doors closed.\n\nA great silver light swallowed the sky."
+}
+]
+},
 
-["p33","Fit Me Foundation","Maybelline","Makeup",18000,"30ml",4.7,"Makeup","Foundation available in different shades.",fallback],
-["p34","Fit Me Concealer","Maybelline","Makeup",12000,"6.8ml",4.6,"Makeup","Concealer available in different shades.",fallback],
-["p35","Sky High Mascara","Maybelline","Makeup",17500,"1 piece",4.8,"Bestseller","A lengthening mascara.",fallback],
-["p36","Setting Spray","NYX","Makeup",18000,"60ml",4.6,"Makeup","A makeup finishing spray.",fallback],
-["p37","Powder Blush","Milani","Makeup",15000,"1 piece",4.7,"Makeup","A powder blush for a soft colour finish.",fallback],
-["p38","Pressed Powder","Maybelline","Makeup",14000,"1 piece",4.6,"Makeup","A pressed face powder in various shades.",fallback],
-
-["p39","Lip Sleeping Mask","Laneige","Lip Care",32500,"20g",4.8,"Night care","An overnight lip moisturising mask.",fallback],
-["p40","Lip Balm","Nivea","Lip Care",3300,"4.8g",4.5,"Everyday","A daily lip balm.",fallback],
-["p41","Lip Gloss","Beauty Finds","Lip Care",8500,"5ml",4.5,"Glossy","A glossy finishing touch.",fallback],
-
-["p42","Argan Oil Shampoo","OGX","Haircare",13500,"385ml",4.6,"Haircare","A nourishing shampoo.",fallback],
-["p43","Argan Oil Conditioner","OGX","Haircare",13500,"385ml",4.6,"Haircare","A moisturising conditioner.",fallback],
-["p44","Hair Food Mask","Garnier","Haircare",12000,"390ml",4.6,"Haircare","A nourishing hair mask.",fallback],
-["p45","Leave-In Conditioner","Cantu","Haircare",15000,"340g",4.7,"Haircare","A leave-in conditioner for textured hair.",fallback]
-].map(p=>({id:p[0],name:p[1],brand:p[2],category:p[3],price:p[4],size:p[5],rating:p[6],tag:p[7],description:p[8],image:p[9]}));
-
-let cart=JSON.parse(localStorage.getItem("bellaCart")||"[]");
-let wishlist=JSON.parse(localStorage.getItem("bellaWishlist")||"[]");
-let supabaseClient=null;
-
-if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase){
-supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+{
+title:"CHAPTER FIVE — WHEN THE MOON SMILED",
+subtitle:"The ending destiny never expected.",
+panels:[
+{
+title:"A World Without Him",
+type:"castle",
+text:"The curse was broken.\n\nThe silver tear vanished from the moon.\n\nThe kingdom celebrated, but Elara did not.\n\nShe returned to the garden every evening.\n\nThe fountain still stood. The trees still whispered. But there was no boy stealing apples.\n\nOnly silence."
+},
+{
+title:"A Thousand Nights",
+type:"princess",
+text:"Years passed.\n\nElara became queen. She opened the palace gates to the poor, ended the old royal laws and built a kingdom where nobody had to hide who they were.\n\nBut every night, before sleeping, she whispered the same name.\n\n\"Kael.\""
+},
+{
+title:"The Impossible Voice",
+type:"moon",
+text:"On the thousandth night after the curse was broken, a strange sound came from the fountain.\n\nA familiar voice whispered:\n\n\"You know, for someone who used to complain about fountains, you spend a lot of time beside one.\"\n\nElara stopped breathing.\n\nShe slowly turned."
+},
+{
+title:"The Return",
+type:"boy",
+text:"A young man stood beneath the old tree.\n\nThe same smile. The same eyes.\n\nKael.\n\nElara ran toward him.\n\n\"No... no, this cannot be real.\"\n\nHe opened his arms.\n\n\"I told you I would find another reason to see you tomorrow.\""
+},
+{
+title:"The Hidden Truth",
+type:"moon",
+text:"Kael explained what had happened.\n\nThe Moon Goddess had not demanded his death.\n\nShe had demanded the stolen fragment of moonlight.\n\nBut the curse had twisted the ancient words. Returning the light had destroyed the curse, not Kael's soul.\n\nHis life had been suspended inside the temple until the final shadow disappeared.\n\nAnd when the moon finally smiled, he was free."
+},
+{
+title:"A Promise Kept",
+type:"dance",
+text:"Elara held his face between her hands.\n\n\"Do you know how long I waited?\"\n\nKael smiled.\n\n\"A thousand nights?\"\n\n\"Too many.\"\n\n\"Then I suppose I owe you a thousand dances.\"\n\nShe laughed and cried at the same time.\n\nAnd beneath the moon, they danced."
+},
+{
+title:"The Last Tear",
+type:"garden",
+text:"Years later, the garden became the most beautiful place in Aurel.\n\nElara and Kael sat beside the fountain, watching their little daughter chase fireflies.\n\nThe girl looked up at the moon.\n\n\"Mother, why does the moon shine so brightly?\"\n\nElara smiled.\n\n\"Because even the darkest nights can learn how to love.\""
+},
+{
+title:"THE END — OR A NEW BEGINNING",
+type:"moon",
+text:"That night, Elara found a silver flower beside her pillow.\n\nA tiny note rested beneath it.\n\nIt read:\n\n\"To the girl who taught the moon how to smile.\n\nI would choose you in every lifetime.\n\nEven the ones where I have to find you all over again.\n\nForever yours,\nKael.\"\n\nAnd for the first time in a thousand years, the moon did not cry.\n\nIT SMILED.\n\nTHE END. ❤️"
+}
+]
 }
 
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
-function saveCart(){localStorage.setItem("bellaCart",JSON.stringify(cart));updateCount();renderCart()}
-function saveWishlist(){localStorage.setItem("bellaWishlist",JSON.stringify(wishlist));document.getElementById("wishCount").textContent=wishlist.length}
-function updateCount(){document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0)}
+];
 
-function renderBrands(){
-let brands=[...new Set(products.map(p=>p.brand))].sort();
-document.getElementById("brandFilter").innerHTML='<option value="all">All brands</option>'+brands.map(b=>`<option>${escapeHTML(b)}</option>`).join("");
+// Original illustrations generated as SVG directly in the website.
+function illustration(type) {
+  const art = {
+    castle:["#121a35","#573d69","🏰"],
+    princess:["#301c40","#bd6f91","👸🏽"],
+    garden:["#112e30","#527b5a","🌳"],
+    boy:["#18243b","#52698a","🧑🏽"],
+    moon:["#17172e","#8c668c","🌕"],
+    dance:["#48203c","#c47b91","💃🏽"],
+    woman:["#29203d","#75618d","🧙🏽‍♀️"]
+  };
+  const [a,b,emoji]=art[type] || art.moon;
+  return `
+  <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="${a}"/>
+        <stop offset="1" stop-color="${b}"/>
+      </linearGradient>
+      <radialGradient id="glow">
+        <stop stop-color="#fff0ce" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#f0b5d0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="900" height="500" fill="url(#sky)"/>
+    <circle cx="690" cy="125" r="145" fill="url(#glow)"/>
+    <circle cx="690" cy="125" r="55" fill="#fff0d2"/>
+    <g fill="#fff" opacity=".8">
+      <circle cx="80" cy="70" r="2"/>
+      <circle cx="190" cy="125" r="3"/>
+      <circle cx="370" cy="65" r="2"/>
+      <circle cx="520" cy="100" r="2"/>
+      <circle cx="820" cy="220" r="2"/>
+      <circle cx="300" cy="200" r="2"/>
+      <circle cx="110" cy="280" r="2"/>
+    </g>
+    <path d="M0 390 Q220 290 450 390 T900 360 V500 H0Z" fill="#090d1a" opacity=".7"/>
+    <path d="M0 450 Q250 390 450 450 T900 410 V500 H0Z" fill="#090a14"/>
+    <g fill="#0d1020">
+      <path d="M90 400 V200 H160 V400Z"/>
+      <path d="M80 205 L125 140 L170 205Z"/>
+      <path d="M740 400 V245 H800 V400Z"/>
+      <path d="M730 250 L770 190 L810 250Z"/>
+    </g>
+    <g transform="translate(380 220)">
+      <ellipse cx="60" cy="235" rx="95" ry="20" fill="#080914" opacity=".7"/>
+      <circle cx="60" cy="55" r="39" fill="#bd856e"/>
+      <path d="M23 50 Q15 -5 70 5 Q115 5 100 65 Q85 25 23 50" fill="#211721"/>
+      <path d="M10 110 Q60 80 110 110 L145 235 H-25Z" fill="${type==='princess'||type==='dance'?'#b24d80':'#26354b'}"/>
+      <path d="M15 115 L-35 205 L-15 215 L45 145Z" fill="#bd856e"/>
+      <path d="M100 115 L160 195 L140 210 L80 145Z" fill="#bd856e"/>
+    </g>
+    <text x="450" y="465" text-anchor="middle" font-size="37">${emoji}</text>
+    <rect x="0" y="0" width="900" height="500" fill="none" stroke="#e6c17a" stroke-opacity=".2" stroke-width="4"/>
+  </svg>`;
 }
 
-function renderProducts(){
-let q=document.getElementById("searchInput").value.toLowerCase().trim();
-let cat=document.getElementById("categoryFilter").value;
-let brand=document.getElementById("brandFilter").value;
-let sort=document.getElementById("sortFilter").value;
-let list=products.filter(p=>(cat==="all"||p.category===cat)&&(brand==="all"||p.brand===brand)&&(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q));
-if(sort==="low")list.sort((a,b)=>a.price-b.price);
-if(sort==="high")list.sort((a,b)=>b.price-a.price);
-if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
-let grid=document.getElementById("productGrid");
-if(!list.length){grid.innerHTML='<div class="no-results">No products found. Try another search ✨</div>';return}
-grid.innerHTML=list.map(p=>`
-<article class="product-card">
-<div class="product-image">
-<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.src='${fallback}'">
-${p.tag?`<span class="badge">${escapeHTML(p.tag)}</span>`:""}
-<button class="heart ${wishlist.includes(p.id)?"active":""}" onclick="toggleWishlist('${p.id}')">${wishlist.includes(p.id)?"♥":"♡"}</button>
-<button class="quick-add" onclick="addToCart('${p.id}')">ADD TO BAG +</button>
-</div>
-<div class="product-info" onclick="openProduct('${p.id}')" style="cursor:pointer">
-<div class="product-brand">${escapeHTML(p.brand)}</div><h3>${escapeHTML(p.name)}</h3>
-<p>${escapeHTML(p.size)}</p>
-<div class="product-bottom"><span class="price">${money(p.price)}</span><span class="rating">★ ${p.rating}</span></div>
-</div></article>`).join("");
+let currentChapter = 0;
+let currentPanel = 0;
+
+function createChapterList() {
+  const list=document.getElementById("chapterList");
+  chapters.forEach((chapter,index)=>{
+    const button=document.createElement("button");
+    button.className="chapter";
+    button.innerHTML=`
+      <strong>${chapter.title}</strong>
+      <span>${chapter.subtitle}</span>
+      <span style="display:block;margin-top:12px;color:#e6c17a">READ CHAPTER →</span>
+    `;
+    button.onclick=()=>openChapter(index);
+    list.appendChild(button);
+  });
 }
 
-function toggleWishlist(id){
-wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
-saveWishlist();renderProducts();toast(wishlist.includes(id)?"Added to wishlist ♡":"Removed from wishlist");
-}
-function showWishlist(){
-document.getElementById("searchInput").value="";
-document.getElementById("categoryFilter").value="all";
-document.getElementById("brandFilter").value="all";
-let list=products.filter(p=>wishlist.includes(p.id));
-document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
-<article class="product-card"><div class="product-image"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">
-<button class="heart active" onclick="toggleWishlist('${p.id}')">♥</button><button class="quick-add" onclick="addToCart('${p.id}')">ADD TO BAG +</button></div>
-<div class="product-info" onclick="openProduct('${p.id}')"><div class="product-brand">${escapeHTML(p.brand)}</div><h3>${escapeHTML(p.name)}</h3><div class="price">${money(p.price)}</div></div></article>`).join(""):'<div class="no-results">Your wishlist is waiting for a little love ♡</div>';
-document.getElementById("shop").scrollIntoView();
+function startReading() {
+  openChapter(0);
 }
 
-function addToCart(id){
-let p=products.find(x=>x.id===id);if(!p)return;
-let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});
-saveCart();toast("Added to your bag 🛍️");
-}
-function changeQty(id,n){let item=cart.find(x=>x.id===id);if(!item)return;item.qty+=n;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart()}
-function removeCartItem(id){cart=cart.filter(x=>x.id!==id);saveCart()}
-
-function renderCart(){
-let box=document.getElementById("cartItems");
-if(!cart.length){box.innerHTML='<div class="cart-empty"><div style="font-size:40px">🛍️</div><h3>Your bag is empty</h3><p style="margin-top:10px">Let’s find something lovely.</p></div>';document.getElementById("cartTotal").textContent=money(0);return}
-let total=0;
-box.innerHTML=cart.map(item=>{
-let p=products.find(x=>x.id===item.id);if(!p)return "";
-total+=p.price*item.qty;
-return `<div class="cart-item"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">
-<div><h4>${escapeHTML(p.name)}</h4><small>${money(p.price)}</small>
-<div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${item.qty}</span><button onclick="changeQty('${p.id}',1)">+</button></div>
-<button class="remove" onclick="removeCartItem('${p.id}')">Remove</button></div>
-<strong style="font-size:12px">${money(p.price*item.qty)}</strong></div>`;
-}).join("");
-document.getElementById("cartTotal").textContent=money(total);
+function openChapter(index) {
+  currentChapter=index;
+  currentPanel=0;
+  document.getElementById("reader").classList.add("active");
+  showPanel();
+  document.getElementById("reader").scrollIntoView({behavior:"smooth"});
 }
 
-function openCart(){document.getElementById("overlay").classList.add("show");document.getElementById("cartDrawer").classList.add("open")}
-function closePanels(){document.getElementById("overlay").classList.remove("show");document.getElementById("cartDrawer").classList.remove("open");document.getElementById("productModal").classList.remove("open")}
+function showPanel() {
+  const chapter=chapters[currentChapter];
+  const panel=chapter.panels[currentPanel];
 
-function openProduct(id){
-let p=products.find(x=>x.id===id);if(!p)return;
-document.getElementById("modalContent").innerHTML=`
-<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.src='${fallback}'">
-<div class="modal-copy"><div class="product-brand">${escapeHTML(p.brand)}</div><h2>${escapeHTML(p.name)}</h2>
-<div class="rating">★ ${p.rating} · Customer favourite</div><p>${escapeHTML(p.description)}</p>
-<p><strong>Size:</strong> ${escapeHTML(p.size)}</p><div class="modal-price">${money(p.price)}</div>
-<button class="btn" onclick="addToCart('${p.id}');closePanels()">Add to bag 🛍️</button></div>`;
-document.getElementById("overlay").classList.add("show");document.getElementById("productModal").classList.add("open");
+  document.getElementById("readerTitle").textContent=chapter.title;
+  document.getElementById("panelTitle").textContent=panel.title;
+  document.getElementById("panelText").textContent=panel.text;
+  document.getElementById("scene").innerHTML=illustration(panel.type);
+  document.getElementById("panelLabel").textContent=chapter.subtitle.toUpperCase();
+  document.getElementById("panelCount").textContent=
+    `PANEL ${currentPanel+1} OF ${chapter.panels.length}`;
+
+  const progress=((currentPanel+1)/chapter.panels.length)*100;
+  document.getElementById("progressBar").style.width=progress+"%";
+
+  const nextButton=document.querySelector(".controls .btn:not(.secondary)");
+  nextButton.textContent =
+    currentPanel===chapter.panels.length-1
+    ? currentChapter===chapters.length-1 ? "FINISH STORY ✦" : "NEXT CHAPTER →"
+    : "NEXT →";
 }
 
-function checkoutWhatsApp(){
-if(!cart.length){toast("Your bag is empty");return}
-let lines=cart.map(item=>{let p=products.find(x=>x.id===item.id);return p?`${p.name} (${p.brand}) x${item.qty} — ${money(p.price*item.qty)}`:""}).filter(Boolean);
-let total=cart.reduce((sum,item)=>{let p=products.find(x=>x.id===item.id);return sum+(p?p.price*item.qty:0)},0);
-let choice=prompt("Choose who to order from:\n1. 08143095943\n2. 08082609534\n\nEnter 1 or 2:");
-if(choice!=="1"&&choice!=="2"){toast("Please choose 1 or 2");return}
-let number=WHATSAPP_NUMBERS[Number(choice)-1];
-let message=`Hello Bella's Store! I'd like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\n\nPlease confirm availability and delivery details.`;
-window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`,"_blank");
-saveOrder(lines,total);
+function nextPanel() {
+  if(currentPanel < chapters[currentChapter].panels.length-1) {
+    currentPanel++;
+  } else if(currentChapter < chapters.length-1) {
+    currentChapter++;
+    currentPanel=0;
+  } else {
+    document.getElementById("readerTitle").textContent="THE END ❤️";
+    document.getElementById("panelTitle").textContent="Thank you for reading.";
+    document.getElementById("panelText").textContent=
+      "Some stories end with a goodbye. This one ends with a promise.\n\nMay you always find a love that chooses you, even on the darkest nights.";
+    document.getElementById("scene").innerHTML=illustration("moon");
+    document.getElementById("panelLabel").textContent="THE LAST TEAR OF THE MOON";
+    document.getElementById("panelCount").textContent="COMPLETE";
+    document.getElementById("progressBar").style.width="100%";
+    document.querySelector(".controls .btn:not(.secondary)").textContent="BACK TO BEGINNING";
+    document.querySelector(".controls .btn:not(.secondary)").onclick=()=>{
+      document.querySelector(".controls .btn:not(.secondary)").onclick=nextPanel;
+      openChapter(0);
+    };
+    return;
+  }
+  showPanel();
 }
 
-async function saveOrder(lines,total){
-if(!supabaseClient)return;
-try{
-const {error}=await supabaseClient.from("orders").insert({items:cart,total,order_text:lines.join("\n"),status:"pending"});
-if(error)console.warn(error.message);
-}catch(e){console.warn(e)}
+function previousPanel() {
+  if(currentPanel>0) {
+    currentPanel--;
+  } else if(currentChapter>0) {
+    currentChapter--;
+    currentPanel=chapters[currentChapter].panels.length-1;
+  }
+  showPanel();
 }
 
-async function loadSupabaseProducts(){
-if(!supabaseClient)return;
-try{
-const {data,error}=await supabaseClient.from("products").select("*").eq("active",true);
-if(error)throw error;
-if(data&&data.length){
-products=data.map(p=>({id:p.id,name:p.name,brand:p.brand,category:p.category,price:Number(p.price),size:p.size,rating:p.rating||4.8,tag:p.tag,description:p.description,image:p.image_url||fallback}));
-renderBrands();renderProducts();renderCart();
-}
-}catch(e){console.warn("Showing demo catalogue:",e.message)}
+function closeReader() {
+  document.getElementById("reader").classList.remove("active");
+  document.getElementById("chapters").scrollIntoView({behavior:"smooth"});
 }
 
-document.getElementById("searchInput").addEventListener("input",renderProducts);
-document.getElementById("categoryFilter").addEventListener("change",renderProducts);
-document.getElementById("brandFilter").addEventListener("change",renderProducts);
-document.getElementById("sortFilter").addEventListener("change",renderProducts);
-document.getElementById("cartBtn").addEventListener("click",openCart);
-document.getElementById("closeCart").addEventListener("click",closePanels);
-document.getElementById("closeModal").addEventListener("click",closePanels);
-document.getElementById("overlay").addEventListener("click",closePanels);
-document.getElementById("checkoutBtn").addEventListener("click",checkoutWhatsApp);
-document.getElementById("wishlistBtn").addEventListener("click",showWishlist);
-document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("show"));
+createChapterList();
 
-document.querySelectorAll(".category").forEach(el=>el.addEventListener("click",()=>{
-document.getElementById("categoryFilter").value=el.dataset.category;renderProducts();document.getElementById("shop").scrollIntoView();
-}));
-
-document.getElementById("reviewForm").addEventListener("submit",e=>{
-e.preventDefault();
-let name=document.getElementById("reviewName").value.trim();
-let text=document.getElementById("reviewText").value.trim();
-let rating=Number(document.getElementById("reviewRating").value);
-if(!name||!text)return;
-let article=document.createElement("article");article.className="review";
-article.innerHTML=`<div class="stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div><p></p><strong></strong>`;
-article.querySelector("p").textContent="“"+text+"”";
-article.querySelector("strong").textContent="— "+name;
-document.getElementById("reviewGrid").prepend(article);e.target.reset();toast("Thank you for your review! ♡");
-});
-
-document.getElementById("newsletterForm").addEventListener("submit",e=>{
-e.preventDefault();toast("Thank you for joining Bella's beauty list! 💌");e.target.reset();
-});
-
-const waText=encodeURIComponent("Hello Bella's Store! I'd like to make an enquiry.");
-document.getElementById("floatingWhatsApp").href=`https://wa.me/${WHATSAPP_NUMBERS[0]}?text=${waText}`;
-document.getElementById("footerWhatsApp1").href=`https://wa.me/${WHATSAPP_NUMBERS[0]}?text=${waText}`;
-document.getElementById("footerWhatsApp2").href=`https://wa.me/${WHATSAPP_NUMBERS[1]}?text=${waText}`;
-document.getElementById("year").textContent=new Date().getFullYear();
-
-renderBrands();renderProducts();renderCart();saveWishlist();loadSupabaseProducts();
 </script>
 </body>
 </html>
